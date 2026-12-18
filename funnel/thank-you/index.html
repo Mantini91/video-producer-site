@@ -36,6 +36,8 @@ a { color: inherit; }
   .sec-h h2 { font-size: 30px; }
   .quotes { grid-template-columns: 1fr; }
 }
+br.mb { display: none; }
+@media (max-width: 560px) { br.mb { display: inline; } br.dk { display: none; } }
 
 h1,h2,h3,b{font-feature-settings:"lnum" 1;}
 .ty-hero { text-align: center; padding: 56px 0 64px; background: radial-gradient(800px 400px at 50% 0%, #E7F0E6 0%, rgba(255,255,255,0) 70%); }
@@ -73,12 +75,18 @@ h1,h2,h3,b{font-feature-settings:"lnum" 1;}
 }
 .o-price b, .weeks span, .o-stat b { font-feature-settings: "lnum" 1; }
 .ty-hero { padding-top: 72px; }
+@media (max-width: 560px) {
+  .bridge h2, .sec-h h2 { font-size: min(30px, calc((100vw - 50px) / 12.4)); }
+}
+.weeks { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+@media (max-width: 900px) { .weeks { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 560px) { .weeks div { font-size: 15px; padding: 16px 14px; } }
 </style></head><body>
 <div class="concept"><b>Concept funnel</b> by Sam Mantini for George Stern Leadership. Not live.</div>
 
 <section class="ty-hero"><div class="wrap">
   <div class="check">✓</div>
-  <h1>Your handbook is on its way.</h1>
+  <h1>Your handbook<br class="mb"> is on its way.</h1>
   <p>Check your inbox in the next few minutes. Your first Sunday tips arrive this week.</p>
 </div></section>
 

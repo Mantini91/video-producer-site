@@ -36,6 +36,8 @@ a { color: inherit; }
   .sec-h h2 { font-size: 30px; }
   .quotes { grid-template-columns: 1fr; }
 }
+br.mb { display: none; }
+@media (max-width: 560px) { br.mb { display: inline; } br.dk { display: none; } }
 
 h1,h2,h3,b{font-feature-settings:"lnum" 1;}
 .btn-sm { padding: 11px 18px; font-size: 14px; border-radius: 10px; }
@@ -233,14 +235,61 @@ h1, h2, h3, .stats b, .o-price b { font-variant-numeric: lining-nums; font-featu
 }
 .hero { padding-top: 64px; }
 @media (max-width: 900px) { .hero { padding-top: 24px; } }
+@media (max-width: 560px) {
+  .hero h1 { font-size: min(36px, calc((100vw - 50px) / 10.9)); }
+  .inside .sec-h h2 { font-size: min(30px, calc((100vw - 50px) / 10.45)); }
+  .meet h2 { font-size: min(30px, calc((100vw - 50px) / 12.8)); }
+  .final h2 br.mb { display: inline; }
+}
+/* Book cover v2 */
+.book-cover { background: linear-gradient(180deg, #F4F2EA 0%, #ECE9DE 100%); color: var(--forest); padding: 30px 26px; box-shadow: 24px 30px 60px -20px rgba(15,30,21,.55), inset 4px 0 0 rgba(0,0,0,.06); }
+.book-cover::after { display: none; }
+.book-spine { background: var(--forest); }
+.bc-photo { position: absolute; right: -34px; bottom: 34px; height: 74%; width: auto; mix-blend-mode: multiply; pointer-events: none; }
+.bc-top { color: var(--green-d); font-size: 11px; position: relative; z-index: 1; }
+.bc-title { color: var(--forest); font-size: 38px; line-height: .98; margin-top: 18px; letter-spacing: -1.2px; z-index: 1; }
+.bc-title em { font-style: normal; color: var(--green); }
+.bc-rule { width: 38px; height: 4px; border-radius: 2px; background: var(--green); margin-top: 16px; position: relative; z-index: 1; }
+.bc-sub { color: var(--muted); font-size: 12.5px; max-width: 130px; margin-top: 12px; line-height: 1.4; }
+.bc-band { position: absolute; left: 0; right: 0; bottom: 0; height: 34px; background: var(--forest); color: #CFE0D3; font-size: 9.5px; letter-spacing: 1.6px; text-transform: uppercase; font-weight: 700; display: grid; place-items: center; }
+.bc-mark { display: none; }
+@media (max-width: 900px) {
+  .book-cover { padding: 16px 14px; }
+  .bc-title { font-size: 20px; margin-top: 10px; }
+  .bc-top { font-size: 7px; letter-spacing: 1.6px; }
+  .bc-rule { width: 22px; height: 3px; margin-top: 8px; }
+  .bc-sub { font-size: 7.5px; max-width: 70px; margin-top: 6px; }
+  .bc-band { height: 20px; font-size: 5.5px; letter-spacing: 1px; }
+  .bc-photo { bottom: 20px; right: -20px; }
+}
+/* cover v3: photo below title */
+.bc-title { font-size: 33px; margin-top: 14px; }
+.bc-photo { height: 46%; right: -18px; bottom: 34px; }
+.bc-sub { position: absolute; left: 26px; bottom: 52px; max-width: 110px; margin: 0; font-size: 11.5px; }
+.bc-rule { position: absolute; left: 26px; bottom: 120px; margin: 0; }
+@media (max-width: 900px) {
+  .book { width: 290px; height: 400px; transform: perspective(1400px) rotateY(-16deg) rotateX(4deg) scale(.54); }
+  .book-cover { padding: 30px 26px; }
+  .bc-top { font-size: 11px; letter-spacing: 3px; }
+  .bc-title { font-size: 33px; margin-top: 14px; }
+  .bc-rule { width: 38px; height: 4px; bottom: 120px; }
+  .bc-sub { font-size: 11.5px; max-width: 110px; bottom: 52px; }
+  .bc-band { height: 34px; font-size: 9.5px; letter-spacing: 1.6px; }
+  .bc-photo { height: 46%; right: -18px; bottom: 34px; }
+  .book-stage { height: 230px; }
+}
+@media (max-width: 900px) {
+  .book-stage { display: block; position: relative; height: 236px; }
+  .book { position: absolute; left: 50%; top: 50%; margin: -200px 0 0 -145px; transform-origin: 50% 50%; }
+}
 </style></head><body>
 <div class="concept"><b>Concept funnel</b> by Sam Mantini<span class="c-long"> for George Stern Leadership. Not live, and the form doesn't collect emails</span><span class="c-short"> · not live</span>.</div>
 
 <section class="hero"><div class="wrap hero-grid">
   <div class="hero-left">
     <div class="eyebrow">Free for managers</div>
-    <h1>Be the boss you've always wanted.</h1>
-    <p class="hero-sub"><b>The Better Boss Handbook.</b> 60+ one-page cheat sheets for the moments managers dread. Free.</p>
+    <h1>Be the boss<br class="mb"> you've always wanted.</h1>
+    <p class="hero-sub">60+ one-page cheat sheets for the moments managers dread. <b>Yours free.</b></p>
     <form class="optin" id="get" action="thank-you/" method="get" onsubmit="return go(event)">
       <input type="email" required placeholder="Your best email" aria-label="Email address">
       <button class="btn" type="submit"><span class="bl-long">Send me the handbook</span><span class="bl-short">Get it free</span></button>
@@ -255,10 +304,12 @@ h1, h2, h3, .stats b, .o-price b { font-variant-numeric: lining-nums; font-featu
     <div class="book">
       <div class="book-spine"></div>
       <div class="book-cover">
+        <img class="bc-photo" src="media/george-cover.jpg" alt="">
         <div class="bc-top">George Stern</div>
-        <div class="bc-title">The Better Boss Handbook</div>
+        <div class="bc-title">The<br>Better<br>Boss<br><em>Handbook</em></div>
+        <div class="bc-rule"></div>
         <div class="bc-sub">60+ cheat sheets for the moments managers dread</div>
-        <div class="bc-mark">G</div>
+        <div class="bc-band">McKinsey · Harvard Law · CEO</div>
       </div>
     </div>
     <div class="sheet s1"><b>Giving hard feedback</b><i></i><i></i><i class="short"></i></div>
@@ -272,7 +323,7 @@ h1, h2, h3, .stats b, .o-price b { font-variant-numeric: lining-nums; font-featu
 </div></section>
 
 <section class="sec inside"><div class="wrap">
-  <div class="sec-h center"><div class="eyebrow">A peek inside</div><h2>One page. One problem. Solved.</h2></div>
+  <div class="sec-h center"><div class="eyebrow">A peek inside</div><h2>One page.<br class="mb"> One problem. Solved.</h2></div>
   <div class="pages">
     <figure class="pg">
       <div class="pg-sheet">
@@ -332,7 +383,7 @@ h1, h2, h3, .stats b, .o-price b { font-variant-numeric: lining-nums; font-featu
   <div class="photo"><img src="media/george-meet.jpg" alt="George Stern"></div>
   <div>
     <div class="eyebrow light">Meet George</div>
-    <h2>He's been the boss. He's had the bad ones too.</h2>
+    <h2>He's been the boss.<br class="mb"> He's had the bad ones too.</h2>
     <p class="meet-lead">Business, government, a fire crew. Now he shares what works with 1.7 million people.</p>
     <div class="tiles">
       <div class="tile"><svg viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg><b>McKinsey</b><span>Consultant</span></div>
@@ -351,7 +402,7 @@ h1, h2, h3, .stats b, .o-price b { font-variant-numeric: lining-nums; font-featu
 </div></section>
 
 <section class="sec cream"><div class="wrap">
-  <div class="sec-h center"><div class="eyebrow">What leaders say</div><h2>"More than years of HR training."</h2></div>
+  <div class="sec-h center"><div class="eyebrow">What leaders say</div><h2>"More than years<br class="mb"> of HR training."</h2></div>
   <div class="score">
     <div class="score-num">10<span>/10</span></div>
     <div class="score-dots"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
@@ -366,7 +417,7 @@ h1, h2, h3, .stats b, .o-price b { font-variant-numeric: lining-nums; font-featu
 
 <section class="final"><div class="wrap final-in">
   <img class="final-av" src="media/george-avatar.jpg" alt="George Stern">
-  <h2>Your team deserves a great boss.<br>Start with one page.</h2>
+  <h2>Your team deserves<br class="mb"> a great boss.<br class="dk"> <br class="mb">Start with one page.</h2>
   <form class="optin dark" action="thank-you/" method="get" onsubmit="return go(event)">
     <input type="email" required placeholder="Your best email" aria-label="Email address">
     <button class="btn" type="submit">Send me the handbook</button>
