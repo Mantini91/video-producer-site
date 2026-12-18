@@ -482,6 +482,12 @@ br.hb { display: none; }
 }
 .final-lead { text-wrap: balance; }
 .cover-img { border-radius: 0; box-shadow: none; filter: drop-shadow(18px 24px 30px rgba(0,0,0,.5)); }
+/* final: desktop one-line headline, two-line lead */
+@media (min-width: 761px) {
+  .final h2 br.mbr { display: none !important; }
+  .final h2 { white-space: nowrap; }
+  .final-lead { max-width: 760px; }
+}
 </style></head><body>
 <div class="concept"><b>Concept funnel</b> by Sam Mantini<span class="c-long"> for George Stern Leadership. Not live, and the form doesn't collect emails</span><span class="c-short"> · not live</span>.<a class="c-btn" href="/funnel/thank-you/">Thank you page →</a></div>
 
@@ -604,7 +610,7 @@ br.hb { display: none; }
 
 <section class="final"><div class="wrap final-in">
   <div class="eyebrow light center-eb">Great leaders never stop learning</div>
-  <h2>Better leadership<br><span>starts with you.</span></h2>
+  <h2>Better leadership<br class="mbr"> <span>starts with you.</span></h2>
   <p class="final-lead">You don't have to figure it all out on your own. I'll give you the practical tools to become a better boss, one conversation at a time.</p>
   <img class="final-photo" src="/funnel/media/george-circle.jpg" alt="George Stern">
   <div class="final-name">George Stern</div>

@@ -482,6 +482,12 @@ br.hb { display: none; }
 }
 .final-lead { text-wrap: balance; }
 .cover-img { border-radius: 0; box-shadow: none; filter: drop-shadow(18px 24px 30px rgba(0,0,0,.5)); }
+/* final: desktop one-line headline, two-line lead */
+@media (min-width: 761px) {
+  .final h2 br.mbr { display: none !important; }
+  .final h2 { white-space: nowrap; }
+  .final-lead { max-width: 760px; }
+}
 /* thank-you v2 */
 .ty2 { background: radial-gradient(900px 500px at 50% 0%, #24442F 0%, var(--forest) 65%); color: #fff; text-align: center; padding: 64px 0 56px; }
 .ty2-check { width: 64px; height: 64px; border-radius: 50%; background: #8FC39A; color: var(--forest); font-size: 30px; font-weight: 800; display: grid; place-items: center; margin: 0 auto 20px; box-shadow: 0 0 0 10px rgba(143,195,154,.15); }
@@ -571,6 +577,83 @@ br.hb { display: none; }
   .offer2 { grid-template-columns: 1fr; gap: 16px; }
   .o2-text { font-size: 18px; }
 }
+/* v3 copy refresh */
+.feat > div { display: flex; flex-direction: column; }
+.feat span { line-height: 1.45; margin-top: 4px; }
+.feat em { font-style: normal; margin-top: auto; padding-top: 10px; font-size: 12px; font-weight: 700; color: var(--green); }
+.invite { padding: 64px 0 56px; }
+.inv-head { margin-bottom: 36px; }
+.weeks-sec { padding-bottom: 64px; }
+.weeks-sec .sec-h { margin-bottom: 28px; }
+.cream { padding: 64px 0; }
+.final { padding: 64px 0; }
+.final h2 { margin-top: 0; }
+@media (max-width: 560px) {
+  .invite { padding: 44px 0 40px; }
+  .weeks-sec { padding-bottom: 44px; }
+  .weeks-sec .sec-h h2 { font-size: min(30px, calc((100vw - 48px) / 11.2)); }
+  .cream { padding: 44px 0; }
+  .final { padding: 48px 0; }
+  .final h2 { font-size: min(35px, calc((100vw - 48px) / 9.6)); }
+  .feat em { font-size: 11px; }
+}
+.feat { grid-auto-rows: 1fr; }
+@media (max-width: 560px) {
+  .weeks-sec .sec-h h2 { font-size: min(28px, calc((100vw - 48px) / 14.3)); }
+  .final h2 { font-size: min(34px, calc((100vw - 48px) / 10.5)); }
+  .tl > div { min-height: 82px; }
+}
+.weeks-sec .sec-h h2, .final h2 { max-width: none; }
+.final h2 br.mb { display: none; }
+@media (max-width: 560px) {
+  .final h2 br.mb { display: inline; }
+  .tl > div { padding: 12px 10px 12px 46px; font-size: 13.5px; }
+  .tl span { left: 10px; width: 28px; height: 28px; font-size: 12px; }
+}
+.inv-head p { text-wrap: balance; }
+/* more quotes carousel */
+.more-q { margin-top: 36px; }
+.mq-head { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-bottom: 14px; }
+.mq-head b { font-family: 'Raleway'; font-size: 17px; color: var(--forest); }
+.mq-nav { display: flex; gap: 8px; flex: none; }
+.mq-btn { width: 42px; height: 42px; border-radius: 50%; border: 1px solid var(--line); background: #fff; color: var(--forest); font-size: 18px; cursor: pointer; display: grid; place-items: center; }
+.mq-btn:hover { background: var(--forest); color: #fff; border-color: var(--forest); }
+.mq-track { display: grid; grid-auto-flow: column; grid-auto-columns: calc((100% - 32px) / 3); gap: 16px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; padding-bottom: 4px; }
+.mq-track::-webkit-scrollbar { display: none; }
+.mq-track .quote { scroll-snap-align: start; margin: 0; }
+@media (max-width: 900px) { .mq-track { grid-auto-columns: calc((100% - 16px) / 2); } }
+@media (max-width: 560px) {
+  .mq-track { grid-auto-columns: 86%; }
+  .mq-head b { font-size: 15px; }
+  .mq-btn { width: 38px; height: 38px; }
+}
+.mq-head .c-short { display: none; }
+@media (max-width: 560px) { .mq-head .c-long { display: none; } .mq-head .c-short { display: inline; } }
+/* single-row review carousel with side arrows */
+.qc { display: grid; grid-template-columns: 44px minmax(0,1fr) 44px; gap: 14px; align-items: center; }
+.qc .mq-track { grid-auto-columns: calc((100% - 32px) / 3); align-items: stretch; }
+.qc .quote { display: flex; flex-direction: column; }
+.qc .quote .who { margin-top: auto; }
+@media (max-width: 900px) { .qc .mq-track { grid-auto-columns: calc((100% - 16px) / 2); } }
+@media (max-width: 560px) {
+  .qc { grid-template-columns: 34px minmax(0,1fr) 34px; gap: 8px; }
+  .qc .mq-track { grid-auto-columns: 100%; }
+  .qc .mq-btn { width: 34px; height: 34px; font-size: 15px; }
+  .qc .quote { padding: 22px 18px; }
+}
+/* single-row review carousel with side arrows */
+.qc { display: grid; grid-template-columns: 44px minmax(0,1fr) 44px; gap: 14px; align-items: center; }
+.qc .mq-track { grid-auto-columns: calc((100% - 32px) / 3); align-items: stretch; }
+.qc .quote { display: flex; flex-direction: column; }
+.qc .quote .who { margin-top: auto; }
+@media (max-width: 900px) { .qc .mq-track { grid-auto-columns: calc((100% - 16px) / 2); } }
+@media (max-width: 560px) {
+  .qc { grid-template-columns: 34px minmax(0,1fr) 34px; gap: 8px; }
+  .qc .mq-track { grid-auto-columns: 100%; }
+  .qc .mq-btn { width: 34px; height: 34px; font-size: 15px; }
+  .qc .quote { padding: 22px 18px; }
+  .final h2 { font-size: min(34px, calc((100vw - 52px) / 10.9)); }
+}
 </style></head><body>
 <div class="concept"><b>Concept funnel</b> by Sam Mantini<span class="c-long"> for George Stern Leadership. Not live</span><span class="c-short"> · not live</span>.<a class="c-btn" href="/funnel">← Landing page</a></div>
 
@@ -585,37 +668,37 @@ br.hb { display: none; }
   <div class="inv-head">
     <div class="eyebrow">You're invited</div>
     <h2>Ready to go further?<br><span>Join the Better Bosses Cohort.</span></h2>
-    <p>Eight weeks of live training with George. Bring your real problems and leave with exactly what to do.</p>
+    <p>The handbook shows you what to do. Over eight weeks of live coaching, George helps you put it into practice with your own team.</p>
   </div>
 
   <div class="inv-grid">
     <div class="inv-photo"><img src="/funnel/media/george-meet.jpg" alt="George Stern"><div class="inv-tag"><b>Live with George</b>Every week for 8 weeks</div></div>
     <div class="inv-right">
       <div class="feat">
-        <div><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><b>8 live sessions</b><span>90 minutes each</span></div>
-        <div><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-7 8-7s8 3 8 7"/></svg><b>1:1 call</b><span>Private, with George</span></div>
-        <div><svg viewBox="0 0 24 24"><circle cx="8" cy="9" r="3"/><circle cx="16" cy="9" r="3"/><path d="M2 20c0-3 2.7-5 6-5s6 2 6 5M14 15.5c3 0 8 1 8 4.5"/></svg><b>Small groups</b><span>Plus a private Slack</span></div>
-        <div><svg viewBox="0 0 24 24"><path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5M9 13h7M9 17h7"/></svg><b>Toolkit</b><span>Recordings and worksheets</span></div>
+        <div><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><b>8 live sessions</b><span>90 minutes of practical training each week.</span><em>Live with George</em></div>
+        <div><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-7 8-7s8 3 8 7"/></svg><b>1:1 coaching</b><span>Personal guidance on your toughest challenges.</span><em>A private call with George</em></div>
+        <div><svg viewBox="0 0 24 24"><circle cx="8" cy="9" r="3"/><circle cx="16" cy="9" r="3"/><path d="M2 20c0-3 2.7-5 6-5s6 2 6 5M14 15.5c3 0 8 1 8 4.5"/></svg><b>Peer community</b><span>Learn alongside other bosses facing similar challenges.</span><em>Small groups and a private Slack</em></div>
+        <div><svg viewBox="0 0 24 24"><path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5M9 13h7M9 17h7"/></svg><b>Leadership toolkit</b><span>Practical resources you can use with your team.</span><em>Recordings and worksheets</em></div>
       </div>
       <div class="offer2">
-        <p class="o2-text">Spend 8 weeks learning to lead<br class="mb"> with George.</p>
-        <a class="btn o2-btn" href="https://www.leadershipgs.com/cohort">Register now</a>
+        <p class="o2-text">Put better leadership<br> into practice.</p>
+        <a class="btn o2-btn" href="https://www.leadershipgs.com/cohort">Explore the cohort</a>
       </div>
     </div>
   </div>
 </div></section>
 
 <section class="sec weeks-sec"><div class="wrap">
-  <div class="sec-h center"><div class="eyebrow">8 weeks, 8 real problems</div><h2>What you'll<br class="mb"> work through</h2></div>
+  <div class="sec-h center"><h2>Eight weeks.<br> Eight leadership challenges.</h2></div>
   <div class="tl">
-    <div><span>1</span>Motivating your team</div>
-    <div><span>2</span>Accountability</div>
-    <div><span>3</span>Delegation</div>
-    <div><span>4</span>Your operating system</div>
-    <div><span>5</span>Building trust</div>
-    <div><span>6</span>Handling conflict</div>
-    <div><span>7</span>Hiring and firing</div>
-    <div><span>8</span>Managing up</div>
+    <div><span>1</span>Keep your team motivated</div>
+    <div><span>2</span>Hold people accountable</div>
+    <div><span>3</span>Delegate effectively</div>
+    <div><span>4</span>Build better team systems</div>
+    <div><span>5</span>Earn your team's trust</div>
+    <div><span>6</span>Navigate difficult conversations</div>
+    <div><span>7</span>Hire and fire with confidence</div>
+    <div><span>8</span>Manage up effectively</div>
   </div>
 </div></section>
 
@@ -626,19 +709,32 @@ br.hb { display: none; }
     <div class="score-dots"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
     <p>Every Cohort 1 survey respondent scored it 10/10 for recommending it to another manager.</p>
   </div>
-  <div class="quotes">
-    <div class="quote rv"><div class="qm">&ldquo;</div><p>The most impactful part of this program for me was learning how to handle conflict.</p><div class="who"><span class="ini">RT</span><div><b>Roxy Todd</b>Facilities Manager · Cohort 1</div></div></div>
-    <div class="quote rv"><div class="qm">&ldquo;</div><p>Nothing felt overly theoretical.</p><div class="who"><span class="ini">AJ</span><div><b>Andy Jacques</b>Senior Director · Cohort 1</div></div></div>
-    <div class="quote rv"><div class="qm">&ldquo;</div><p>I highly recommend the Better Bosses Cohort and would participate again.</p><div class="who"><span class="ini">LO</span><div><b>Linda Onorevole</b>Executive Director · Cohort 1</div></div></div>
+  <div class="qc">
+    <button type="button" class="mq-btn" data-d="-1" aria-label="Previous reviews">&larr;</button>
+    <div class="mq-track" id="mq">
+      <div class="quote rv"><div class="qm">&ldquo;</div><p>The most impactful part of this program for me was learning how to handle conflict.</p><div class="who"><span class="ini">RT</span><div><b>Roxy Todd</b>Facilities Manager · Cohort 1</div></div></div>
+      <div class="quote rv"><div class="qm">&ldquo;</div><p>Nothing felt overly theoretical.</p><div class="who"><span class="ini">AJ</span><div><b>Andy Jacques</b>Senior Director · Cohort 1</div></div></div>
+      <div class="quote rv"><div class="qm">&ldquo;</div><p>I highly recommend the Better Bosses Cohort and would participate again.</p><div class="who"><span class="ini">LO</span><div><b>Linda Onorevole</b>Executive Director · Cohort 1</div></div></div>
+      <div class="quote rv"><div class="qm">&ldquo;</div><p>I learned more about management and leadership from George than I did from years of HR training.</p><div class="who"><span class="ini">CS</span><div><b>Cody Swanson</b>Experienced Manager</div></div></div>
+      <div class="quote rv"><div class="qm">&ldquo;</div><p>He&rsquo;s the rare manager who is genuinely kind while still holding his people accountable.</p><div class="who"><span class="ini">VA</span><div><b>Val Abramovich</b>Private and Public Sector Leader</div></div></div>
+      <div class="quote rv"><div class="qm">&ldquo;</div><p>George has a way of making you feel seen, heard, and capable of more.</p><div class="who"><span class="ini">DV</span><div><b>Dora Vanourek</b>Founder</div></div></div>
+      <div class="quote rv"><div class="qm">&ldquo;</div><p>He brings clear frameworks, not just pep talks, and knows how to tailor them to real-world situations.</p><div class="who"><span class="ini">SM</span><div><b>Skyler McKinley</b>Small Business Owner</div></div></div>
+      <div class="quote rv"><div class="qm">&ldquo;</div><p>I can always count on him to really dig in, hear me, and help me problem solve to navigate through it smoothly.</p><div class="who"><span class="ini">ND</span><div><b>Nick Downer</b>Finance Executive</div></div></div>
+      <div class="quote rv"><div class="qm">&ldquo;</div><p>George has a rare ability to mix high-energy motivation with practical insights on productivity and leadership.</p><div class="who"><span class="ini">EC</span><div><b>Erin Chamberlain</b>Chamber of Commerce Director</div></div></div>
+      <div class="quote rv"><div class="qm">&ldquo;</div><p>George understands building up leaders.</p><div class="who"><span class="ini">VB</span><div><b>Véronique Barrot</b>Education Founder</div></div></div>
+    </div>
+    <button type="button" class="mq-btn" data-d="1" aria-label="Next reviews">&rarr;</button>
   </div>
 </div></section>
 
 <section class="final"><div class="wrap final-in">
-  <div class="eyebrow light center-eb">Your next step</div>
-  <h2>Your team is waiting<br><span>for a better boss.</span></h2>
-  <a class="btn btn-light" href="https://www.leadershipgs.com/cohort">Register now</a>
+    <h2>Become a better boss.<br><span>Build a better team.</span></h2>
+  <a class="btn btn-light" href="https://www.leadershipgs.com/cohort">Explore the cohort</a>
 </div></section>
 
 <footer class="foot">Concept by Sam Mantini · Program details and quotes from leadershipgs.com/cohort</footer>
+<script>
+(function(){var t=document.getElementById('mq');document.querySelectorAll('.mq-btn').forEach(function(b){b.addEventListener('click',function(){var c=t.querySelector('.quote');var step=c.offsetWidth+16;var d=+b.dataset.d;var max=t.scrollWidth-t.clientWidth-2;if(d>0&&t.scrollLeft>=max){t.scrollTo({left:0,behavior:'smooth'});}else if(d<0&&t.scrollLeft<=2){t.scrollTo({left:t.scrollWidth,behavior:'smooth'});}else{t.scrollBy({left:d*step,behavior:'smooth'});}});});})();
+</script>
 
 </body></html>
