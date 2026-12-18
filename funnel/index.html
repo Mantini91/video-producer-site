@@ -680,6 +680,16 @@ br.hb { display: none; }
   .hx-proof { grid-row: 5; }
 }
 @media (max-width: 560px) { .hx-opt { font-size: 13px; } .hx-opt span { text-wrap: balance; } }
+/* mobile: sentence under headline, form right under book + bullets */
+@media (max-width: 560px) {
+  .hx .hx-h1 { margin-bottom: 14px; }
+  .hx-sent { grid-row: 1; margin: 0 0 8px; font-size: 16px; }
+  .hx-book, .hx-list { grid-row: 2; }
+  .hx-form { grid-row: 3; margin-top: 18px; }
+  .hx-opt { grid-row: 4; }
+  .hx-proof { grid-row: 5; }
+}
+@media (max-width: 560px) { .hx-opt { justify-self: center; text-align: left; max-width: 100%; } }
 </style></head><body>
 <div class="concept"><b>Concept funnel</b> by Sam Mantini<span class="c-long"> for George Stern Leadership. Not live, and the form doesn't collect emails</span><span class="c-short"> · not live</span>.<a class="c-btn" href="/funnel/thank-you/">Thank you page →</a></div>
 
