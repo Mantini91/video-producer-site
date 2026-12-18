@@ -435,6 +435,18 @@ br.hb { display: none; }
   .press-set.dup { display: none; }
 }
 @media (max-width: 900px) { .press-set span { font-size: 22px; } } @media (max-width: 560px) { .press-set span { font-size: 18px; } }
+/* hero v8: bigger copy, vertically centered */
+.h2-copy p b { color: #fff; font-weight: 700; }
+.h2-row { grid-template-areas: "book ." "book copy" "book form" "book fine" "book proof" "book ."; grid-template-rows: 1fr auto auto auto auto 1fr; }
+.h2-copy p { font-size: 28.5px; }
+@media (max-width: 900px) { .h2-copy p { font-size: 22px; } }
+@media (max-width: 560px) {
+  .h2-row { grid-template-areas: "book copy" "form form" "fine fine" "proof proof"; grid-template-rows: auto; align-items: center; }
+  .h2-copy p { font-size: 17px; }
+  .h2-row .h2-copy { align-self: center; }
+  .proof.light { justify-content: center; text-align: center; }
+}
+@media (min-width: 561px) { .h2-copy p { text-wrap: balance; } }
 </style></head><body>
 <div class="concept"><b>Concept funnel</b> by Sam Mantini<span class="c-long"> for George Stern Leadership. Not live, and the form doesn't collect emails</span><span class="c-short"> · not live</span>.</div>
 
@@ -454,14 +466,14 @@ br.hb { display: none; }
       </div>
     </div>
     <div class="h2-copy">
-      <p>Master difficult conversations, communicate with confidence and build a team that respects you, trusts you and wants to succeed alongside you.</p>
+      <p>Master <b>difficult conversations</b>, <b>communicate with confidence</b> and build a team that respects you, trusts you and wants to succeed alongside you.</p>
     </div>
   <form class="optin hero-form" id="get" action="/funnel/thank-you/" method="get" onsubmit="return go(event)">
     <input type="email" required placeholder="Your best email" aria-label="Email address">
     <button class="btn btn-light" type="submit">Get it free</button>
   </form>
   <div class="h2-fine">60 pages. Practical advice. Completely free.</div>
-  <div class="proof light"><div class="avatars"><span></span><span></span><span></span><span></span></div><p>Join <b>1.7 million leaders</b> who learn from George every week.</p></div>
+  <div class="proof light"><p>Join <b>1.7 million leaders</b> who learn from George every week.</p></div>
   </div>
 </div></section>
 
