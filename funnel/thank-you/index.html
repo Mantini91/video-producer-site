@@ -482,6 +482,12 @@ br.hb { display: none; }
 }
 .final-lead { text-wrap: balance; }
 .cover-img { border-radius: 0; box-shadow: none; filter: drop-shadow(18px 24px 30px rgba(0,0,0,.5)); }
+/* final: desktop one-line headline, two-line lead */
+@media (min-width: 761px) {
+  .final h2 br.mbr { display: none !important; }
+  .final h2 { white-space: nowrap; }
+  .final-lead { max-width: 760px; }
+}
 /* thank-you v2 */
 .ty2 { background: radial-gradient(900px 500px at 50% 0%, #24442F 0%, var(--forest) 65%); color: #fff; text-align: center; padding: 64px 0 56px; }
 .ty2-check { width: 64px; height: 64px; border-radius: 50%; background: #8FC39A; color: var(--forest); font-size: 30px; font-weight: 800; display: grid; place-items: center; margin: 0 auto 20px; box-shadow: 0 0 0 10px rgba(143,195,154,.15); }
@@ -604,6 +610,25 @@ br.hb { display: none; }
   .tl > div { padding: 12px 10px 12px 46px; font-size: 13.5px; }
   .tl span { left: 10px; width: 28px; height: 28px; font-size: 12px; }
 }
+.inv-head p { text-wrap: balance; }
+/* more quotes carousel */
+.more-q { margin-top: 36px; }
+.mq-head { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-bottom: 14px; }
+.mq-head b { font-family: 'Raleway'; font-size: 17px; color: var(--forest); }
+.mq-nav { display: flex; gap: 8px; flex: none; }
+.mq-btn { width: 42px; height: 42px; border-radius: 50%; border: 1px solid var(--line); background: #fff; color: var(--forest); font-size: 18px; cursor: pointer; display: grid; place-items: center; }
+.mq-btn:hover { background: var(--forest); color: #fff; border-color: var(--forest); }
+.mq-track { display: grid; grid-auto-flow: column; grid-auto-columns: calc((100% - 32px) / 3); gap: 16px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; padding-bottom: 4px; }
+.mq-track::-webkit-scrollbar { display: none; }
+.mq-track .quote { scroll-snap-align: start; margin: 0; }
+@media (max-width: 900px) { .mq-track { grid-auto-columns: calc((100% - 16px) / 2); } }
+@media (max-width: 560px) {
+  .mq-track { grid-auto-columns: 86%; }
+  .mq-head b { font-size: 15px; }
+  .mq-btn { width: 38px; height: 38px; }
+}
+.mq-head .c-short { display: none; }
+@media (max-width: 560px) { .mq-head .c-long { display: none; } .mq-head .c-short { display: inline; } }
 </style></head><body>
 <div class="concept"><b>Concept funnel</b> by Sam Mantini<span class="c-long"> for George Stern Leadership. Not live</span><span class="c-short"> · not live</span>.<a class="c-btn" href="/funnel">← Landing page</a></div>
 
@@ -664,6 +689,18 @@ br.hb { display: none; }
     <div class="quote rv"><div class="qm">&ldquo;</div><p>Nothing felt overly theoretical.</p><div class="who"><span class="ini">AJ</span><div><b>Andy Jacques</b>Senior Director · Cohort 1</div></div></div>
     <div class="quote rv"><div class="qm">&ldquo;</div><p>I highly recommend the Better Bosses Cohort and would participate again.</p><div class="who"><span class="ini">LO</span><div><b>Linda Onorevole</b>Executive Director · Cohort 1</div></div></div>
   </div>
+  <div class="more-q">
+    <div class="mq-head"><b><span class="c-long">More from people who've worked with George</span><span class="c-short">More about George</span></b><div class="mq-nav"><button type="button" class="mq-btn" data-d="-1" aria-label="Previous">&larr;</button><button type="button" class="mq-btn" data-d="1" aria-label="Next">&rarr;</button></div></div>
+    <div class="mq-track" id="mq">
+      <div class="quote rv"><div class="qm">&ldquo;</div><p>I learned more about management and leadership from George than I did from years of HR training.</p><div class="who"><span class="ini">CS</span><div><b>Cody Swanson</b>Experienced Manager</div></div></div>
+      <div class="quote rv"><div class="qm">&ldquo;</div><p>He&rsquo;s the rare manager who is genuinely kind while still holding his people accountable.</p><div class="who"><span class="ini">VA</span><div><b>Val Abramovich</b>Private and Public Sector Leader</div></div></div>
+      <div class="quote rv"><div class="qm">&ldquo;</div><p>George has a way of making you feel seen, heard, and capable of more.</p><div class="who"><span class="ini">DV</span><div><b>Dora Vanourek</b>Founder</div></div></div>
+      <div class="quote rv"><div class="qm">&ldquo;</div><p>He brings clear frameworks, not just pep talks, and knows how to tailor them to real-world situations.</p><div class="who"><span class="ini">SM</span><div><b>Skyler McKinley</b>Small Business Owner</div></div></div>
+      <div class="quote rv"><div class="qm">&ldquo;</div><p>I can always count on him to really dig in, hear me, and help me problem solve to navigate through it smoothly.</p><div class="who"><span class="ini">ND</span><div><b>Nick Downer</b>Finance Executive</div></div></div>
+      <div class="quote rv"><div class="qm">&ldquo;</div><p>George has a rare ability to mix high-energy motivation with practical insights on productivity and leadership.</p><div class="who"><span class="ini">EC</span><div><b>Erin Chamberlain</b>Chamber of Commerce Director</div></div></div>
+      <div class="quote rv"><div class="qm">&ldquo;</div><p>George understands building up leaders.</p><div class="who"><span class="ini">VB</span><div><b>Véronique Barrot</b>Education Founder</div></div></div>
+    </div>
+  </div>
 </div></section>
 
 <section class="final"><div class="wrap final-in">
@@ -672,5 +709,8 @@ br.hb { display: none; }
 </div></section>
 
 <footer class="foot">Concept by Sam Mantini · Program details and quotes from leadershipgs.com/cohort</footer>
+<script>
+(function(){var t=document.getElementById('mq');document.querySelectorAll('.mq-btn').forEach(function(b){b.addEventListener('click',function(){var c=t.querySelector('.quote');var step=c.offsetWidth+16;var d=+b.dataset.d;var max=t.scrollWidth-t.clientWidth-2;if(d>0&&t.scrollLeft>=max){t.scrollTo({left:0,behavior:'smooth'});}else if(d<0&&t.scrollLeft<=2){t.scrollTo({left:t.scrollWidth,behavior:'smooth'});}else{t.scrollBy({left:d*step,behavior:'smooth'});}});});})();
+</script>
 
 </body></html>
