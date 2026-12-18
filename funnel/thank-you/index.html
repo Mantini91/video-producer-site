@@ -667,6 +667,8 @@ br.hb { display: none; }
   .stats span { white-space: normal; }
 }
 .meet-lead { text-wrap: pretty; }
+/* score banner matches the review card width when the carousel has side arrows */
+@media (max-width: 560px) { .cream .score { margin-left: 42px; margin-right: 42px; padding-left: 16px; padding-right: 16px; } }
 /* thank-you v2 */
 .ty2 { background: radial-gradient(900px 500px at 50% 0%, #24442F 0%, var(--forest) 65%); color: #fff; text-align: center; padding: 64px 0 56px; }
 .ty2-check { width: 64px; height: 64px; border-radius: 50%; background: #8FC39A; color: var(--forest); font-size: 30px; font-weight: 800; display: grid; place-items: center; margin: 0 auto 20px; box-shadow: 0 0 0 10px rgba(143,195,154,.15); }
@@ -874,6 +876,7 @@ br.hb { display: none; }
   .inv-bar .o2-text { font-size: 19px; }
   .o2-sub { font-size: 14px; text-wrap: balance; }
 }
+@media (max-width: 560px) { .cream h2.pfd { font-size: min(30px, calc((100vw - 52px) / 11.6)); white-space: nowrap; } }
 </style></head><body>
 <div class="concept"><b>Concept funnel</b> by Sam Mantini<span class="c-long"> for George Stern Leadership. Not live</span><span class="c-short"> · not live</span>.<a class="c-btn" href="/funnel">← Landing page</a></div>
 
@@ -924,7 +927,7 @@ br.hb { display: none; }
 </div></section>
 
 <section class="sec cream"><div class="wrap">
-  <div class="sec-h center"><div class="eyebrow">From Cohort 1</div><h2>Practical,<br class="mb"> from day one.</h2></div>
+  <div class="sec-h center"><div class="eyebrow">From Cohort 1</div><h2 class="pfd">Practical, from day one.</h2></div>
   <div class="score">
     <div class="score-num">10<span>/10</span></div>
     <div class="score-dots"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
