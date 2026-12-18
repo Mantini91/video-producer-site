@@ -134,6 +134,57 @@ h1, h2, h3, .stats b, .o-price b { font-variant-numeric: lining-nums; font-featu
 @media (max-width: 900px) { .sheet { display: none; } .book-stage { height: 360px; } }
 .s2 { bottom: -34px; left: -70px; }
 @media (max-width: 900px) { .bc-sub { font-size: 12.5px; max-width: 180px; } .bc-title { margin-top: 36px; } .book-cover { padding: 26px 24px; } }
+/* v2 visuals */
+.pages { display: grid; grid-template-columns: repeat(4, 1fr); gap: 22px; }
+.pg { margin: 0; }
+.pg-sheet { aspect-ratio: 3/4; background: #fff; border: 1px solid var(--line); border-radius: 14px; padding: 20px 18px; box-shadow: 0 24px 40px -28px rgba(22,40,29,.45); display: flex; flex-direction: column; gap: 14px; transition: transform .25s; }
+.pg:nth-child(odd) .pg-sheet { transform: rotate(-1.5deg); } .pg:nth-child(even) .pg-sheet { transform: rotate(1.5deg); }
+.pg:hover .pg-sheet { transform: rotate(0) translateY(-6px); }
+.pg-tag { font-size: 10.5px; font-weight: 700; letter-spacing: 1.4px; text-transform: uppercase; color: var(--green); }
+.pg-sheet h4 { font-size: 19px; color: var(--forest); margin-top: -6px; }
+.pg figcaption { text-align: center; margin-top: 18px; font-weight: 600; font-size: 15px; color: var(--ink); }
+.flow { display: flex; align-items: center; gap: 4px; flex-wrap: nowrap; }
+.flow span { flex: 1; text-align: center; background: #EDF3EC; color: var(--green-d); font-size: 11px; font-weight: 700; border-radius: 8px; padding: 9px 2px; }
+.flow i { font-style: normal; color: var(--green); font-weight: 700; font-size: 12px; }
+.bubble { background: var(--forest); color: #E6EFE8; font-size: 12.5px; line-height: 1.45; border-radius: 12px 12px 12px 3px; padding: 12px; }
+.lines { margin-top: auto; display: grid; gap: 7px; }
+.lines i { display: block; height: 6px; border-radius: 3px; background: #E8EEE6; }
+.lines i.s { width: 60%; }
+.agenda { display: grid; gap: 8px; }
+.agenda div { display: flex; align-items: center; gap: 10px; }
+.agenda b { width: 34px; height: 34px; border-radius: 50%; background: #EDF3EC; color: var(--green-d); display: grid; place-items: center; font-size: 13px; font-family: 'Raleway'; flex: none; }
+.agenda div:nth-child(2) b, .agenda div:nth-child(3) b { background: var(--green); color: #fff; }
+.agenda span { font-size: 14px; font-weight: 600; color: var(--ink); border-bottom: 1px dashed var(--line); flex: 1; padding-bottom: 6px; }
+.ladder { display: grid; gap: 8px; margin-top: 4px; }
+.ladder div { width: var(--w); background: linear-gradient(90deg, #CFE2D2, var(--green)); border-radius: 8px; padding: 7px 10px; }
+.ladder div:last-child { background: linear-gradient(90deg, var(--green), var(--forest)); }
+.ladder span { font-size: 12px; font-weight: 700; color: #fff; text-shadow: 0 1px 1px rgba(0,0,0,.15); white-space: nowrap; }
+.ladder div:first-child span { color: var(--forest); text-shadow: none; }
+.matrix { position: relative; display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin: 4px 0 18px 18px; flex: 1; }
+.q { border-radius: 10px; display: grid; place-items: center; font-size: 12.5px; font-weight: 700; text-align: center; padding: 6px; }
+.q1 { background: #EDF3EC; color: var(--green-d); } .q2 { background: var(--green); color: #fff; }
+.q3 { background: #F6E3DE; color: #9A4433; } .q4 { background: #FBF0D9; color: #8A6417; }
+.ax { position: absolute; font-size: 10px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; color: var(--muted); }
+.ax.y { left: -20px; top: 50%; transform: rotate(-90deg) translateX(50%); transform-origin: left top; }
+.ax.x { bottom: -18px; left: 50%; transform: translateX(-50%); }
+.pages-more { text-align: center; margin-top: 30px; color: var(--muted); font-weight: 600; }
+.tiles { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-bottom: 32px; }
+.tile { background: rgba(255,255,255,.05); border: 1px solid rgba(255,255,255,.1); border-radius: 14px; padding: 16px; }
+.tile svg { width: 26px; height: 26px; fill: none; stroke: #8FC39A; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; margin-bottom: 10px; }
+.tile b { display: block; font-family: 'Raleway'; font-size: 16px; color: #fff; }
+.tile span { font-size: 13px; color: #A7C8AE; line-height: 1.35; display: block; margin-top: 2px; }
+@media (max-width: 900px) {
+  .pages { grid-template-columns: 1fr 1fr; gap: 16px; }
+  .tiles { grid-template-columns: 1fr 1fr; }
+}
+
+
+@media (max-width: 900px) {
+  .pages { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; gap: 16px; margin: 0 -24px; padding: 12px 24px 8px; scrollbar-width: none; }
+  .pages::-webkit-scrollbar { display: none; }
+  .pg { flex: 0 0 258px; scroll-snap-align: center; }
+  .pages-more::before { content: 'Swipe for more  ·  '; color: var(--green-d); }
+}
 </style></head><body>
 <div class="concept"><b>Concept funnel</b> by Sam Mantini for George Stern Leadership. Not live, and the form doesn't collect emails.</div>
 
@@ -146,7 +197,7 @@ h1, h2, h3, .stats b, .o-price b { font-variant-numeric: lining-nums; font-featu
   <div>
     <div class="eyebrow">Free for managers</div>
     <h1>Be the boss you've always wanted.</h1>
-    <p class="hero-sub">Get <b>The Better Boss Handbook</b>: 60+ cheat sheets for the moments managers dread, from tough feedback to checked-out employees.</p>
+    <p class="hero-sub"><b>The Better Boss Handbook.</b> 60+ one-page cheat sheets for the moments managers dread. Free.</p>
     <form class="optin" id="get" action="thank-you/" method="get" onsubmit="return go(event)">
       <input type="email" required placeholder="Your best email" aria-label="Email address">
       <button class="btn" type="submit">Send me the handbook</button>
@@ -178,13 +229,60 @@ h1, h2, h3, .stats b, .o-price b { font-variant-numeric: lining-nums; font-featu
 </div></section>
 
 <section class="sec inside"><div class="wrap">
-  <div class="sec-h"><div class="eyebrow">What's inside</div><h2>Exactly what to say and do when it counts.</h2><p>No theory or buzzwords. One-page guides you can use before your next meeting.</p></div>
-  <div class="cards">
-    <div class="card"><span class="ic">01</span><h3>Tough conversations</h3><p>Feedback, criticism and conflict, without making it worse.</p></div>
-    <div class="card"><span class="ic">02</span><h3>Accountability</h3><p>Hold people to a standard without being a jerk.</p></div>
-    <div class="card"><span class="ic">03</span><h3>Delegation</h3><p>Hand off work without micromanaging or hovering.</p></div>
-    <div class="card"><span class="ic">04</span><h3>Motivation</h3><p>Re-engage the people who've quietly checked out.</p></div>
+  <div class="sec-h center"><div class="eyebrow">A peek inside</div><h2>One page. One problem. Solved.</h2></div>
+  <div class="pages">
+    <figure class="pg">
+      <div class="pg-sheet">
+        <div class="pg-tag">Cheat sheet 07</div>
+        <h4>Giving hard feedback</h4>
+        <div class="flow"><span>Situation</span><i>→</i><span>Behavior</span><i>→</i><span>Impact</span></div>
+        <div class="bubble">"In today's meeting, you cut Maya off twice. The team stopped sharing ideas."</div>
+        <div class="lines"><i></i><i class="s"></i></div>
+      </div>
+      <figcaption>Say it clearly, without the drama.</figcaption>
+    </figure>
+    <figure class="pg">
+      <div class="pg-sheet">
+        <div class="pg-tag">Cheat sheet 12</div>
+        <h4>The 30-minute 1:1</h4>
+        <div class="agenda">
+          <div><b>5</b><span>Wins</span></div>
+          <div><b>10</b><span>Blockers</span></div>
+          <div><b>10</b><span>Growth</span></div>
+          <div><b>5</b><span>Next steps</span></div>
+        </div>
+        <div class="lines"><i></i><i class="s"></i></div>
+      </div>
+      <figcaption>The meeting your team actually wants.</figcaption>
+    </figure>
+    <figure class="pg">
+      <div class="pg-sheet">
+        <div class="pg-tag">Cheat sheet 21</div>
+        <h4>How much to delegate</h4>
+        <div class="ladder">
+          <div style="--w:30%"><span>Tell</span></div>
+          <div style="--w:47%"><span>Consult</span></div>
+          <div style="--w:64%"><span>Agree</span></div>
+          <div style="--w:82%"><span>Advise</span></div>
+          <div style="--w:100%"><span>Delegate</span></div>
+        </div>
+      </div>
+      <figcaption>Hand it off without hovering.</figcaption>
+    </figure>
+    <figure class="pg">
+      <div class="pg-sheet">
+        <div class="pg-tag">Cheat sheet 33</div>
+        <h4>Results vs. behavior</h4>
+        <div class="matrix">
+          <div class="q q1">Coach</div><div class="q q2">Promote</div>
+          <div class="q q3">Part ways</div><div class="q q4">Address now</div>
+          <span class="ax y">Behavior</span><span class="ax x">Results</span>
+        </div>
+      </div>
+      <figcaption>Know exactly when to step in.</figcaption>
+    </figure>
   </div>
+  <p class="pages-more">+ 56 more, from hiring to managing up.</p>
 </div></section>
 
 <section class="sec meet"><div class="wrap meet-grid">
@@ -192,14 +290,15 @@ h1, h2, h3, .stats b, .o-price b { font-variant-numeric: lining-nums; font-featu
   <div>
     <div class="eyebrow light">Meet George</div>
     <h2>He's been the boss. He's had the bad ones too.</h2>
-    <p class="meet-lead">George has led teams in business, government and on a fire crew. Now he shares what actually works with 1.7 million people.</p>
-    <ul class="creds">
-      <li><b>McKinsey</b> consultant to Fortune 500 executives</li>
-      <li><b>Harvard Law</b> graduate and <b>Obama White House</b> alum</li>
-      <li><b>Elected leader</b> of a 100+ person public agency</li>
-      <li><b>Two-time CEO</b> who buys and grows small businesses</li>
-      <li>Long-time <b>volunteer firefighter</b></li>
-    </ul>
+    <p class="meet-lead">Business, government, a fire crew. Now he shares what works with 1.7 million people.</p>
+    <div class="tiles">
+      <div class="tile"><svg viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg><b>McKinsey</b><span>Consultant</span></div>
+      <div class="tile"><svg viewBox="0 0 24 24"><path d="M3 9l9-5 9 5-9 5z"/><path d="M7 11v5c2.5 2 7.5 2 10 0v-5"/></svg><b>Harvard Law</b><span>Graduate</span></div>
+      <div class="tile"><svg viewBox="0 0 24 24"><path d="M3 21h18M5 21V10M19 21V10M9 21v-7h6v7M2 10l10-6 10 6"/></svg><b>White House</b><span>Obama administration alum</span></div>
+      <div class="tile"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3"/><circle cx="17" cy="9" r="2.5"/><path d="M3 20c0-3.5 2.7-6 6-6s6 2.5 6 6M15 14.5c3 0 6 1.8 6 5.5"/></svg><b>Elected leader</b><span>100+ person agency</span></div>
+      <div class="tile"><svg viewBox="0 0 24 24"><path d="M4 20V10l5 3V8l5 3V4h6v16z"/></svg><b>Two-time CEO</b><span>Buys and grows businesses</span></div>
+      <div class="tile"><svg viewBox="0 0 24 24"><path d="M12 3c1 4 6 6 6 11a6 6 0 0 1-12 0c0-3 2-4 2-7 2 1 3 3 3 5 1-2 1-6 1-9z"/></svg><b>Firefighter</b><span>Long-time volunteer</span></div>
+    </div>
     <div class="stats">
       <div><b>1.7M</b><span>leaders in his community</span></div>
       <div><b>4</b><span>national innovation awards</span></div>
