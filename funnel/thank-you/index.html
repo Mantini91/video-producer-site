@@ -629,6 +629,31 @@ br.hb { display: none; }
 }
 .mq-head .c-short { display: none; }
 @media (max-width: 560px) { .mq-head .c-long { display: none; } .mq-head .c-short { display: inline; } }
+/* single-row review carousel with side arrows */
+.qc { display: grid; grid-template-columns: 44px minmax(0,1fr) 44px; gap: 14px; align-items: center; }
+.qc .mq-track { grid-auto-columns: calc((100% - 32px) / 3); align-items: stretch; }
+.qc .quote { display: flex; flex-direction: column; }
+.qc .quote .who { margin-top: auto; }
+@media (max-width: 900px) { .qc .mq-track { grid-auto-columns: calc((100% - 16px) / 2); } }
+@media (max-width: 560px) {
+  .qc { grid-template-columns: 34px minmax(0,1fr) 34px; gap: 8px; }
+  .qc .mq-track { grid-auto-columns: 100%; }
+  .qc .mq-btn { width: 34px; height: 34px; font-size: 15px; }
+  .qc .quote { padding: 22px 18px; }
+}
+/* single-row review carousel with side arrows */
+.qc { display: grid; grid-template-columns: 44px minmax(0,1fr) 44px; gap: 14px; align-items: center; }
+.qc .mq-track { grid-auto-columns: calc((100% - 32px) / 3); align-items: stretch; }
+.qc .quote { display: flex; flex-direction: column; }
+.qc .quote .who { margin-top: auto; }
+@media (max-width: 900px) { .qc .mq-track { grid-auto-columns: calc((100% - 16px) / 2); } }
+@media (max-width: 560px) {
+  .qc { grid-template-columns: 34px minmax(0,1fr) 34px; gap: 8px; }
+  .qc .mq-track { grid-auto-columns: 100%; }
+  .qc .mq-btn { width: 34px; height: 34px; font-size: 15px; }
+  .qc .quote { padding: 22px 18px; }
+  .final h2 { font-size: min(34px, calc((100vw - 52px) / 10.9)); }
+}
 </style></head><body>
 <div class="concept"><b>Concept funnel</b> by Sam Mantini<span class="c-long"> for George Stern Leadership. Not live</span><span class="c-short"> · not live</span>.<a class="c-btn" href="/funnel">← Landing page</a></div>
 
@@ -684,14 +709,12 @@ br.hb { display: none; }
     <div class="score-dots"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
     <p>Every Cohort 1 survey respondent scored it 10/10 for recommending it to another manager.</p>
   </div>
-  <div class="quotes">
-    <div class="quote rv"><div class="qm">&ldquo;</div><p>The most impactful part of this program for me was learning how to handle conflict.</p><div class="who"><span class="ini">RT</span><div><b>Roxy Todd</b>Facilities Manager · Cohort 1</div></div></div>
-    <div class="quote rv"><div class="qm">&ldquo;</div><p>Nothing felt overly theoretical.</p><div class="who"><span class="ini">AJ</span><div><b>Andy Jacques</b>Senior Director · Cohort 1</div></div></div>
-    <div class="quote rv"><div class="qm">&ldquo;</div><p>I highly recommend the Better Bosses Cohort and would participate again.</p><div class="who"><span class="ini">LO</span><div><b>Linda Onorevole</b>Executive Director · Cohort 1</div></div></div>
-  </div>
-  <div class="more-q">
-    <div class="mq-head"><b><span class="c-long">More from people who've worked with George</span><span class="c-short">More about George</span></b><div class="mq-nav"><button type="button" class="mq-btn" data-d="-1" aria-label="Previous">&larr;</button><button type="button" class="mq-btn" data-d="1" aria-label="Next">&rarr;</button></div></div>
+  <div class="qc">
+    <button type="button" class="mq-btn" data-d="-1" aria-label="Previous reviews">&larr;</button>
     <div class="mq-track" id="mq">
+      <div class="quote rv"><div class="qm">&ldquo;</div><p>The most impactful part of this program for me was learning how to handle conflict.</p><div class="who"><span class="ini">RT</span><div><b>Roxy Todd</b>Facilities Manager · Cohort 1</div></div></div>
+      <div class="quote rv"><div class="qm">&ldquo;</div><p>Nothing felt overly theoretical.</p><div class="who"><span class="ini">AJ</span><div><b>Andy Jacques</b>Senior Director · Cohort 1</div></div></div>
+      <div class="quote rv"><div class="qm">&ldquo;</div><p>I highly recommend the Better Bosses Cohort and would participate again.</p><div class="who"><span class="ini">LO</span><div><b>Linda Onorevole</b>Executive Director · Cohort 1</div></div></div>
       <div class="quote rv"><div class="qm">&ldquo;</div><p>I learned more about management and leadership from George than I did from years of HR training.</p><div class="who"><span class="ini">CS</span><div><b>Cody Swanson</b>Experienced Manager</div></div></div>
       <div class="quote rv"><div class="qm">&ldquo;</div><p>He&rsquo;s the rare manager who is genuinely kind while still holding his people accountable.</p><div class="who"><span class="ini">VA</span><div><b>Val Abramovich</b>Private and Public Sector Leader</div></div></div>
       <div class="quote rv"><div class="qm">&ldquo;</div><p>George has a way of making you feel seen, heard, and capable of more.</p><div class="who"><span class="ini">DV</span><div><b>Dora Vanourek</b>Founder</div></div></div>
@@ -700,11 +723,12 @@ br.hb { display: none; }
       <div class="quote rv"><div class="qm">&ldquo;</div><p>George has a rare ability to mix high-energy motivation with practical insights on productivity and leadership.</p><div class="who"><span class="ini">EC</span><div><b>Erin Chamberlain</b>Chamber of Commerce Director</div></div></div>
       <div class="quote rv"><div class="qm">&ldquo;</div><p>George understands building up leaders.</p><div class="who"><span class="ini">VB</span><div><b>Véronique Barrot</b>Education Founder</div></div></div>
     </div>
+    <button type="button" class="mq-btn" data-d="1" aria-label="Next reviews">&rarr;</button>
   </div>
 </div></section>
 
 <section class="final"><div class="wrap final-in">
-    <h2>Don't just learn to be<br> a better boss.<br><span>Become one.</span></h2>
+    <h2>Become a better boss.<br><span>Build a better team.</span></h2>
   <a class="btn btn-light" href="https://www.leadershipgs.com/cohort">Explore the cohort</a>
 </div></section>
 
