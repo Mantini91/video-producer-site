@@ -185,6 +185,9 @@ h1, h2, h3, .stats b, .o-price b { font-variant-numeric: lining-nums; font-featu
   .pg { flex: 0 0 258px; scroll-snap-align: center; }
   .pages-more::before { content: 'Swipe for more  ·  '; color: var(--green-d); }
 }
+.photo img { width: 100%; aspect-ratio: 4/5; object-fit: cover; border-radius: 22px; box-shadow: 0 30px 60px -30px rgba(0,0,0,.6); }
+.final-av { width: 84px; height: 84px; border-radius: 50%; object-fit: cover; border: 3px solid #fff; margin-bottom: 20px; box-shadow: 0 0 0 6px rgba(255,255,255,.12); }
+@media (max-width: 900px) { .photo { max-width: 340px; } }
 </style></head><body>
 <div class="concept"><b>Concept funnel</b> by Sam Mantini for George Stern Leadership. Not live, and the form doesn't collect emails.</div>
 
@@ -286,7 +289,7 @@ h1, h2, h3, .stats b, .o-price b { font-variant-numeric: lining-nums; font-featu
 </div></section>
 
 <section class="sec meet"><div class="wrap meet-grid">
-  <div class="photo-slot"><span>George's headshot</span></div>
+  <div class="photo"><img src="media/george-meet.jpg" alt="George Stern"></div>
   <div>
     <div class="eyebrow light">Meet George</div>
     <h2>He's been the boss. He's had the bad ones too.</h2>
@@ -317,6 +320,7 @@ h1, h2, h3, .stats b, .o-price b { font-variant-numeric: lining-nums; font-featu
 </div></section>
 
 <section class="final"><div class="wrap final-in">
+  <img class="final-av" src="media/george-avatar.jpg" alt="George Stern">
   <h2>Your team deserves a great boss.<br>Start with one page.</h2>
   <form class="optin dark" action="thank-you/" method="get" onsubmit="return go(event)">
     <input type="email" required placeholder="Your best email" aria-label="Email address">
