@@ -488,25 +488,82 @@ br.hb { display: none; }
   .final h2 { white-space: nowrap; }
   .final-lead { max-width: 760px; }
 }
+/* ===== hero v3 (hx) ===== */
+.hx { padding: 56px 0 60px; }
+.hx .hx-h1 { font-size: 58px; line-height: 1.08; margin: 14px auto 40px; max-width: none; }
+.hx .hx-h1 br.hxb { display: none; }
+.hx-grid { display: grid; grid-template-columns: 330px minmax(0, 520px); gap: 56px; justify-content: center; align-items: center; text-align: left; }
+.hx-book img { width: 100%; height: auto; display: block; }
+.hx-intro { font-size: 15px; font-weight: 700; letter-spacing: 1.2px; text-transform: uppercase; color: #8FC39A; margin: 0 0 14px; }
+.hx-list ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
+.hx-list li { display: flex; align-items: center; gap: 12px; font-family: 'Raleway'; font-weight: 700; font-size: 24px; line-height: 1.25; color: #fff; }
+.hx-list i { flex: none; width: 28px; height: 28px; border-radius: 50%; background: #8FC39A; display: grid; place-items: center; }
+.hx-list svg { width: 16px; height: 16px; fill: none; stroke: var(--forest); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+.hx-sent { font-size: 18px; line-height: 1.55; color: #C3D6C8; font-weight: 400; margin: 22px 0 0; max-width: 500px; }
+.hx-form { margin: 26px 0 0; max-width: none; border: 0; }
+.hx-form .btn-light { white-space: nowrap; font-size: 16px; padding: 15px 26px; }
+.hx-proof { font-size: 14.5px; color: #A7C8AE; margin: 16px 0 0; }
+.hx-proof b { color: #fff; }
+@media (max-width: 900px) {
+  .hx .hx-h1 { font-size: min(52px, calc((100vw - 48px) / 8.9)); }
+  .hx .hx-h1 br.hxb { display: inline; }
+  .hx-grid { grid-template-columns: 240px minmax(0, 1fr); gap: 32px; }
+  .hx-list li { font-size: 20px; }
+  .hx-sent { font-size: 16.5px; }
+}
+@media (max-width: 560px) {
+  .hx { padding: 36px 0 40px; }
+  .hx .hx-h1 { font-size: min(44px, calc((100vw - 44px) / 8.9)); margin: 12px auto 26px; }
+  .hx-grid { grid-template-columns: 126px minmax(0, 1fr); gap: 16px; align-items: center; }
+  .hx-right { display: contents; }
+  .hx-book { grid-column: 1; grid-row: 1; }
+  .hx-list { grid-column: 2; grid-row: 1; }
+  .hx-sent, .hx-form, .hx-proof { grid-column: 1 / -1; }
+  .hx-intro { font-size: 11.5px; letter-spacing: 1px; margin-bottom: 10px; }
+  .hx-list ul { gap: 10px; }
+  .hx-list li { font-size: 16px; gap: 9px; align-items: flex-start; }
+  .hx-list i { width: 21px; height: 21px; margin-top: 0; }
+  .hx-list svg { width: 12px; height: 12px; }
+  .hx-sent { font-size: 16px; margin: 20px 0 0; text-align: center; max-width: none; text-wrap: balance; }
+  .hx-form { margin-top: 18px; flex-direction: row; padding: 6px; }
+  .hx-form input { padding: 0 8px; font-size: 15px; }
+  .hx-form .btn-light { width: auto; font-size: 15px; padding: 13px 16px; }
+  .hx-proof { text-align: center; font-size: 13.5px; margin-top: 14px; text-wrap: balance; }
+}
+.hx-proof { text-wrap: balance; }
+@media (max-width: 560px) {
+  .hx-sent { grid-row: 2; margin-top: 18px; }
+  .hx-form { grid-row: 3; margin-top: 16px; }
+  .hx-proof { grid-row: 4; }
+  .hx-intro { font-size: 10.5px; letter-spacing: .6px; white-space: nowrap; }
+  .hx .hx-h1 { margin-bottom: 22px; }
+}
+@media (max-width: 380px) { .hx-intro { font-size: 9.8px; letter-spacing: .3px; } .hx-list li { font-size: 15px; } }
+@media (min-width: 561px) { .hx-proof { text-wrap: wrap; font-size: 14px; } }
 </style></head><body>
 <div class="concept"><b>Concept funnel</b> by Sam Mantini<span class="c-long"> for George Stern Leadership. Not live, and the form doesn't collect emails</span><span class="c-short"> · not live</span>.<a class="c-btn" href="/funnel/thank-you/">Thank you page →</a></div>
 
-<section class="hero2"><div class="wrap">
+<section class="hero2 hx"><div class="wrap">
   <div class="eyebrow light center-eb">Free 60-page handbook</div>
-  <h1><span class="hh-d">Be the boss</span><span class="hh-m">How to be a boss</span><br class="hb"> <span>worth working for.</span></h1>
-  <div class="h2-row">
-    <div class="book-stage">
-      <div class="book"><img class="cover-img" src="/funnel/media/better-boss-cover-v2.webp" alt="The Better Boss Handbook by George Stern"></div>
+  <h1 class="hx-h1">Be the boss<br class="hxb"> <span>worth working for.</span></h1>
+  <div class="hx-grid">
+    <div class="hx-book"><img class="cover-img" src="/funnel/media/better-boss-cover-v2.webp" alt="The Better Boss Handbook by George Stern"></div>
+    <div class="hx-right">
+      <div class="hx-list">
+        <p class="hx-intro">Practical tools to help you:</p>
+        <ul>
+          <li><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></i>Master difficult conversations</li>
+          <li><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></i>Communicate with confidence</li>
+          <li><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></i>Bring out the best in your team</li>
+        </ul>
+      </div>
+      <p class="hx-sent">Build a team that respects you, trusts you and wants to succeed alongside you.</p>
+      <form class="optin hx-form" id="get" action="/funnel/thank-you/" method="get" onsubmit="return go(event)">
+        <input type="email" required placeholder="Your best email" aria-label="Email address">
+        <button class="btn btn-light" type="submit">Get my copy</button>
+      </form>
+      <p class="hx-proof">Join the <b>1.7 million people</b> who follow George across social media and email.</p>
     </div>
-    <div class="h2-copy">
-      <p>Master <b>difficult conversations</b>, <b>communicate with confidence</b> and build a team that respects you, trusts you and wants to succeed alongside you.</p>
-    </div>
-  <form class="optin hero-form" id="get" action="/funnel/thank-you/" method="get" onsubmit="return go(event)">
-    <input type="email" required placeholder="Your best email" aria-label="Email address">
-    <button class="btn btn-light" type="submit">Get it free</button>
-  </form>
-  <div class="h2-fine">60 pages. Practical advice. Completely free.</div>
-  <div class="proof light"><p>Join <b>1.7 million leaders</b> who learn from George every week.</p></div>
   </div>
 </div></section>
 
