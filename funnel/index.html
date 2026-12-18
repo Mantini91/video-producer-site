@@ -368,6 +368,46 @@ br.hb { display: none; }
 @media (max-width: 900px) { br.hb { display: inline; } .hero2 h1 { font-size: min(52px, calc((100vw - 48px) / 8.6)); } }
 @media (max-width: 560px) { .hero2 h1 { font-size: min(42px, calc((100vw - 46px) / 8.6)); } }
 @media (max-width: 560px) { .hero2 .btn-light { white-space: nowrap; font-size: 14.5px; padding: 14px 6px; } .proof.light { text-align: left; } }
+/* hero v6: tops aligned, inline form under row */
+.h2-row { align-items: start; grid-template-columns: 290px 1fr; gap: 48px; }
+.hero2 .book-stage { height: 400px; }
+.hero2 .book { top: 0; margin: 0 0 0 -145px; transform-origin: 50% 0; }
+.h2-copy p { font-size: 26px; line-height: 1.45; margin: 0; }
+.hero-form { max-width: 860px; margin: 40px auto 0; border: 0; }
+.hero-form .btn-light { white-space: nowrap; }
+.hero2 .h2-fine { text-align: center; margin-top: 12px; }
+.optin.dark .btn-light, .hero-form .btn-light { font-size: 16px; padding: 16px 24px; }
+@media (max-width: 900px) {
+  .h2-row { grid-template-columns: 210px 1fr; gap: 28px; }
+  .hero2 .book-stage { height: 290px; }
+  .hero2 .book { transform: perspective(1400px) rotateY(14deg) rotateX(3deg) scale(.72); }
+  .h2-copy p { font-size: 20px; }
+}
+@media (max-width: 560px) {
+  .h2-row { grid-template-columns: 132px 1fr; gap: 16px; }
+  .hero2 .book-stage { height: 184px; }
+  .hero2 .book { transform: perspective(1400px) rotateY(12deg) rotateX(3deg) scale(.455); }
+  .h2-copy p { font-size: 15.5px; line-height: 1.42; }
+  .hero-form { margin-top: 22px; flex-direction: row; padding: 6px; }
+  .hero-form input { padding: 0 8px; font-size: 15px; }
+  .hero-form .btn-light { width: auto; font-size: 14.5px; padding: 13px 14px; }
+  .hero-form .bl-short { display: none; }
+}
+/* hero v7: grid areas */
+.h2-row { grid-template-areas: "book copy" "book form" "book fine" "book proof"; grid-template-rows: auto auto auto 1fr; row-gap: 0; }
+.h2-row .book-stage { grid-area: book; }
+.h2-row .h2-copy { grid-area: copy; }
+.h2-row .hero-form { grid-area: form; margin: 32px 0 0; max-width: none; }
+.h2-row .h2-fine { grid-area: fine; text-align: left; }
+.h2-row .proof.light { grid-area: proof; justify-content: flex-start; margin-top: 28px; align-self: start; }
+@media (max-width: 560px) {
+  .h2-row { grid-template-areas: "book copy" "form form" "fine fine" "proof proof"; grid-template-rows: auto; }
+  .h2-row .book-stage, .h2-row .h2-copy { grid-row: auto; grid-column: auto; }
+  .h2-row .hero-form { margin-top: 22px; }
+  .h2-row .h2-fine { text-align: center; }
+  .h2-row .proof.light { margin-top: 22px; }
+}
+.proof p { text-wrap: balance; }
 </style></head><body>
 <div class="concept"><b>Concept funnel</b> by Sam Mantini<span class="c-long"> for George Stern Leadership. Not live, and the form doesn't collect emails</span><span class="c-short"> · not live</span>.</div>
 
@@ -388,11 +428,14 @@ br.hb { display: none; }
     </div>
     <div class="h2-copy">
       <p>Master difficult conversations, communicate with confidence and build a team that respects you, trusts you and wants to succeed alongside you.</p>
-      <button class="btn btn-light" type="button" onclick="openOpt()">Get my free handbook</button>
-      <div class="h2-fine">60 pages. Practical advice. Completely free.</div>
     </div>
-  </div>
+  <form class="optin hero-form" id="get" action="/funnel/thank-you/" method="get" onsubmit="return go(event)">
+    <input type="email" required placeholder="Your best email" aria-label="Email address">
+    <button class="btn btn-light" type="submit">Get my free handbook</button>
+  </form>
+  <div class="h2-fine">60 pages. Practical advice. Completely free.</div>
   <div class="proof light"><div class="avatars"><span></span><span></span><span></span><span></span></div><p>Join <b>1.7 million leaders</b> who learn from George every week.</p></div>
+  </div>
 </div></section>
 
 <section class="press"><div class="wrap">
@@ -496,27 +539,15 @@ br.hb { display: none; }
 <section class="final"><div class="wrap final-in">
   <img class="final-av" src="/funnel/media/george-avatar.jpg" alt="George Stern">
   <h2>Your team deserves<br class="mb"> a great boss.<br class="dk"> <br class="mb">Start with one page.</h2>
-  <button class="btn btn-light" type="button" onclick="openOpt()">Get my free handbook</button>
+  <form class="optin dark" action="/funnel/thank-you/" method="get" onsubmit="return go(event)">
+    <input type="email" required placeholder="Your best email" aria-label="Email address">
+    <button class="btn btn-light" type="submit">Get my free handbook</button>
+  </form>
   <p class="fine light">60 pages. Practical advice. Completely free.</p>
 </div></section>
 
 <footer class="foot">Concept by Sam Mantini · Content and credentials from leadershipgs.com and published press</footer>
-<div class="opt-modal" id="opt" onclick="if(event.target===this)closeOpt()">
-  <div class="opt-card" role="dialog" aria-modal="true" aria-label="Get the handbook">
-    <button class="opt-x" type="button" onclick="closeOpt()" aria-label="Close">&times;</button>
-    <div class="opt-book"><img src="/funnel/media/george-cover.jpg" alt=""><b>The Better Boss Handbook</b></div>
-    <h3>Where should we<br class="mb"> send it?</h3>
-    <form class="optin" id="get" action="/funnel/thank-you/" method="get" onsubmit="return go(event)">
-      <input type="email" required placeholder="Your best email" aria-label="Email address">
-      <button class="btn" type="submit">Send it</button>
-    </form>
-    <p class="fine">Plus George's Sunday leadership tips. Unsubscribe anytime.</p>
-  </div>
-</div>
 <script>
-function openOpt(){document.getElementById('opt').classList.add('on');setTimeout(()=>document.querySelector('#get input').focus(),150);}
-function closeOpt(){document.getElementById('opt').classList.remove('on');}
-document.addEventListener('keydown',e=>{if(e.key==='Escape')closeOpt();});
 function go(e){e.preventDefault();location.href='/funnel/thank-you/';return false;}
 </script>
 
