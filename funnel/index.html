@@ -299,37 +299,100 @@ h1, h2, h3, .stats b, .o-price b { font-variant-numeric: lining-nums; font-featu
 }
 .bc-photo, .book .bc-photo { height: 53%; right: -22px; bottom: 34px; }
 @media (max-width: 900px) { .book .bc-photo { height: 53%; right: -22px; } }
+/* headline v3: Be the boss / people want to work for. */
+.hero-grid { grid-template-columns: 1.3fr .7fr; gap: 40px; }
+.hero h1 { font-size: 54px; }
+@media (max-width: 1199px) and (min-width: 901px) { .hero h1 { font-size: 44px; } }
+@media (max-width: 900px) { .hero h1 { font-size: min(40px, calc((100vw - 50px) / 11.6)); } }
+@media (max-width: 560px) {
+  .hero h1 { font-size: min(36px, calc((100vw - 50px) / 11.6)); }
+  .hero-sub { font-size: 15.5px; line-height: 1.5; }
+}
+/* ===== Hero v5 (dark, centered) ===== */
+.hero2 { background: radial-gradient(900px 500px at 50% 0%, #24442F 0%, var(--forest) 65%); color: #fff; padding: 64px 0 56px; text-align: center; }
+.center-eb { justify-content: center; }
+.hero2 h1 { font-size: 52px; font-weight: 800; margin: 16px auto 40px; max-width: 900px; color: #fff; letter-spacing: -1px; }
+.hero2 h1 span { color: #8FC39A; }
+.h2-row { display: grid; grid-template-columns: 300px 1fr; gap: 56px; align-items: center; max-width: 860px; margin: 0 auto; text-align: left; }
+.hero2 .book-stage { height: 420px; position: relative; display: block; }
+.hero2 .book { position: absolute; left: 50%; top: 50%; margin: -200px 0 0 -145px; transform: perspective(1400px) rotateY(16deg) rotateX(3deg); }
+.h2-copy p { font-size: 22px; line-height: 1.5; color: #E4EDE6; margin-bottom: 26px; }
+.btn-light { background: #8FC39A; color: var(--forest); font-size: 18px; padding: 18px 30px; }
+.btn-light:hover { background: #A6D2AF; }
+.h2-fine { margin-top: 12px; font-size: 14px; color: #A7C8AE; }
+.proof.light { justify-content: center; margin-top: 40px; color: #A7C8AE; }
+.proof.light b { color: #fff; }
+.proof.light .avatars span { border-color: var(--forest); }
+.final .btn-light { margin-top: 4px; }
+/* modal */
+.opt-modal { position: fixed; inset: 0; background: rgba(10,20,14,.6); backdrop-filter: blur(4px); display: grid; place-items: center; padding: 20px; z-index: 50; opacity: 0; pointer-events: none; transition: opacity .2s; }
+.opt-modal.on { opacity: 1; pointer-events: auto; }
+.opt-card { position: relative; background: #fff; border-radius: 22px; padding: 30px 26px 24px; width: 100%; max-width: 440px; text-align: center; transform: translateY(12px); transition: transform .2s; box-shadow: 0 40px 80px -30px rgba(0,0,0,.6); }
+.opt-modal.on .opt-card { transform: none; }
+.opt-x { position: absolute; top: 10px; right: 14px; background: none; border: 0; font-size: 28px; color: var(--muted); cursor: pointer; line-height: 1; }
+.opt-book { display: inline-flex; align-items: center; gap: 10px; background: var(--cream); border-radius: 12px; padding: 8px 14px 8px 8px; font-family: 'Raleway'; font-size: 14px; color: var(--forest); }
+.opt-book img { width: 34px; height: 34px; border-radius: 8px; object-fit: cover; object-position: top; }
+.opt-card h3 { font-size: 26px; color: var(--forest); margin: 18px 0 16px; }
+.opt-card .optin { margin: 0 auto; box-shadow: none; }
+.opt-card .fine { margin-top: 12px; }
+@media (max-width: 900px) {
+  .hero2 h1 { font-size: 40px; }
+  .h2-row { grid-template-columns: 220px 1fr; gap: 28px; }
+  .hero2 .book-stage { height: 300px; }
+  .hero2 .book { transform: perspective(1400px) rotateY(14deg) rotateX(3deg) scale(.72); }
+  .h2-copy p { font-size: 18px; }
+}
+@media (max-width: 560px) {
+  .hero2 { padding: 32px 0 36px; }
+  .hero2 h1 { font-size: min(34px, calc((100vw - 44px) / 12.2)); margin: 12px 0 20px; }
+  .h2-row { grid-template-columns: 136px 1fr; gap: 16px; align-items: center; }
+  .hero2 .book-stage { height: 196px; }
+  .hero2 .book { transform: perspective(1400px) rotateY(12deg) rotateX(3deg) scale(.46); }
+  .h2-copy p { font-size: 15.5px; line-height: 1.45; margin-bottom: 14px; }
+  .btn-light { width: 100%; padding: 14px 10px; font-size: 15.5px; }
+  .h2-fine { font-size: 12.5px; text-align: center; }
+  .proof.light { margin-top: 24px; font-size: 14px; }
+  .opt-card .optin { flex-direction: column; }
+}
+br.bt { display: none; }
+.hero2 h1 { font-size: 48px; max-width: 1000px; }
+@media (max-width: 900px) { br.bt { display: inline; } .hero2 h1 { font-size: min(44px, calc((100vw - 48px) / 11.9)); } }
+@media (max-width: 560px) { .hero2 h1 { font-size: min(34px, calc((100vw - 46px) / 11.9)); } }
+@media (max-width: 560px) {
+  .hero2 .book-stage { grid-column: 1; grid-row: 1; order: 0; margin: 0; }
+  .hero2 .h2-copy { grid-column: 2; grid-row: 1; }
+  .opt-card h3 { font-size: 24px; }
+}
+br.hb { display: none; }
+.hero2 h1 { font-size: 60px; }
+@media (max-width: 900px) { br.hb { display: inline; } .hero2 h1 { font-size: min(52px, calc((100vw - 48px) / 8.6)); } }
+@media (max-width: 560px) { .hero2 h1 { font-size: min(42px, calc((100vw - 46px) / 8.6)); } }
+@media (max-width: 560px) { .hero2 .btn-light { white-space: nowrap; font-size: 14.5px; padding: 14px 6px; } .proof.light { text-align: left; } }
 </style></head><body>
 <div class="concept"><b>Concept funnel</b> by Sam Mantini<span class="c-long"> for George Stern Leadership. Not live, and the form doesn't collect emails</span><span class="c-short"> · not live</span>.</div>
 
-<section class="hero"><div class="wrap hero-grid">
-  <div class="hero-left">
-    <div class="eyebrow">Free for managers</div>
-    <h1>Be the boss<br class="mb"> you've always wanted.</h1>
-    <p class="hero-sub">60+ one-page cheat sheets for the moments managers dread. <b>Yours free.</b></p>
-    <form class="optin" id="get" action="/funnel/thank-you/" method="get" onsubmit="return go(event)">
-      <input type="email" required placeholder="Your best email" aria-label="Email address">
-      <button class="btn" type="submit"><span class="bl-long">Send me the handbook</span><span class="bl-short">Get it free</span></button>
-    </form>
-    <p class="fine">Free. Plus George's Sunday leadership tips. Unsubscribe anytime.</p>
-    <div class="proof">
-      <div class="avatars"><span></span><span></span><span></span><span></span></div>
-      <p>Join <b>1.7 million leaders</b> who learn from George every week.</p>
-    </div>
-  </div>
-  <div class="book-stage" aria-label="The Better Boss Handbook">
-    <div class="book">
-      <div class="book-spine"></div>
-      <div class="book-cover">
-        <img class="bc-photo" src="/funnel/media/george-cover.jpg" alt="">
-        <div class="bc-top">George Stern</div>
-        <div class="bc-title">The<br>Better<br>Boss<br><em>Handbook</em></div>
-        <div class="bc-band">McKinsey · Harvard Law · CEO</div>
+<section class="hero2"><div class="wrap">
+  <div class="eyebrow light center-eb">Free 60-page handbook</div>
+  <h1>Be the boss<br class="hb"> <span>worth working for.</span></h1>
+  <div class="h2-row">
+    <div class="book-stage">
+      <div class="book">
+        <div class="book-spine"></div>
+        <div class="book-cover">
+          <img class="bc-photo" src="/funnel/media/george-cover.jpg" alt="">
+          <div class="bc-top">George Stern</div>
+          <div class="bc-title">The<br>Better<br>Boss<br><em>Handbook</em></div>
+          <div class="bc-band">McKinsey · Harvard Law · CEO</div>
+        </div>
       </div>
     </div>
-    <div class="sheet s1"><b>Giving hard feedback</b><i></i><i></i><i class="short"></i></div>
-    <div class="sheet s2"><b>Running a great 1:1</b><i></i><i></i><i class="short"></i></div>
+    <div class="h2-copy">
+      <p>Master difficult conversations, communicate with confidence and build a team that respects you, trusts you and wants to succeed alongside you.</p>
+      <button class="btn btn-light" type="button" onclick="openOpt()">Get my free handbook</button>
+      <div class="h2-fine">60 pages. Practical advice. Completely free.</div>
+    </div>
   </div>
+  <div class="proof light"><div class="avatars"><span></span><span></span><span></span><span></span></div><p>Join <b>1.7 million leaders</b> who learn from George every week.</p></div>
 </div></section>
 
 <section class="press"><div class="wrap">
@@ -433,14 +496,28 @@ h1, h2, h3, .stats b, .o-price b { font-variant-numeric: lining-nums; font-featu
 <section class="final"><div class="wrap final-in">
   <img class="final-av" src="/funnel/media/george-avatar.jpg" alt="George Stern">
   <h2>Your team deserves<br class="mb"> a great boss.<br class="dk"> <br class="mb">Start with one page.</h2>
-  <form class="optin dark" action="/funnel/thank-you/" method="get" onsubmit="return go(event)">
-    <input type="email" required placeholder="Your best email" aria-label="Email address">
-    <button class="btn" type="submit">Send me the handbook</button>
-  </form>
-  <p class="fine light">Free. Unsubscribe anytime.</p>
+  <button class="btn btn-light" type="button" onclick="openOpt()">Get my free handbook</button>
+  <p class="fine light">60 pages. Practical advice. Completely free.</p>
 </div></section>
 
 <footer class="foot">Concept by Sam Mantini · Content and credentials from leadershipgs.com and published press</footer>
-<script>function go(e){e.preventDefault();location.href='/funnel/thank-you/';return false;}</script>
+<div class="opt-modal" id="opt" onclick="if(event.target===this)closeOpt()">
+  <div class="opt-card" role="dialog" aria-modal="true" aria-label="Get the handbook">
+    <button class="opt-x" type="button" onclick="closeOpt()" aria-label="Close">&times;</button>
+    <div class="opt-book"><img src="/funnel/media/george-cover.jpg" alt=""><b>The Better Boss Handbook</b></div>
+    <h3>Where should we<br class="mb"> send it?</h3>
+    <form class="optin" id="get" action="/funnel/thank-you/" method="get" onsubmit="return go(event)">
+      <input type="email" required placeholder="Your best email" aria-label="Email address">
+      <button class="btn" type="submit">Send it</button>
+    </form>
+    <p class="fine">Plus George's Sunday leadership tips. Unsubscribe anytime.</p>
+  </div>
+</div>
+<script>
+function openOpt(){document.getElementById('opt').classList.add('on');setTimeout(()=>document.querySelector('#get input').focus(),150);}
+function closeOpt(){document.getElementById('opt').classList.remove('on');}
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeOpt();});
+function go(e){e.preventDefault();location.href='/funnel/thank-you/';return false;}
+</script>
 
 </body></html>
