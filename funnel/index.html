@@ -459,6 +459,26 @@ br.hb { display: none; }
 @media (max-width: 900px) { .hero2 .book-stage { height: 279px; } }
 @media (max-width: 560px) { .hero2 .book-stage { height: 176px; } }
 .stats > div { text-align: center; }
+/* final CTA v2 */
+.final { background: var(--forest); padding: 80px 0; }
+.final .eyebrow { margin-bottom: 14px; }
+.final h2 { font-size: 46px; margin: 0 0 18px; line-height: 1.1; }
+.final h2 span { color: #8FC39A; }
+.final h2 br { display: inline !important; }
+.final-lead { color: #D8E4DB; font-size: 19px; line-height: 1.55; max-width: 560px; margin: 0 auto 28px; }
+.final-photo { width: 128px; height: 128px; border-radius: 50%; object-fit: cover; object-position: 50% 30%; border: 0; box-shadow: none; }
+.final-name { font-family: 'Raleway'; font-weight: 800; font-size: 20px; color: #fff; margin: 12px 0 26px; }
+.final .optin.dark { max-width: 520px; }
+.final .fine.light { margin-top: 14px; }
+@media (max-width: 560px) {
+  .final { padding: 56px 0; }
+  .final h2 { font-size: min(36px, calc((100vw - 48px) / 8.9)); }
+  .final-lead { font-size: 16.5px; }
+  .final .optin.dark { flex-direction: row; padding: 6px; }
+  .final .optin.dark input { padding: 0 8px; font-size: 15px; }
+  .final .optin.dark .btn-light { padding: 13px 16px; font-size: 15px; white-space: nowrap; width: auto; }
+}
+.final-lead { text-wrap: balance; }
 </style></head><body>
 <div class="concept"><b>Concept funnel</b> by Sam Mantini<span class="c-long"> for George Stern Leadership. Not live, and the form doesn't collect emails</span><span class="c-short"> · not live</span>.</div>
 
@@ -580,11 +600,14 @@ br.hb { display: none; }
 </div></section>
 
 <section class="final"><div class="wrap final-in">
-  <img class="final-av" src="/funnel/media/george-avatar.jpg" alt="George Stern">
-  <h2>Your team deserves<br class="mb"> a great boss.<br class="dk"> <br class="mb">Start with one page.</h2>
+  <div class="eyebrow light center-eb">Great leaders never stop learning</div>
+  <h2>Better leadership<br><span>starts with you.</span></h2>
+  <p class="final-lead">You don't have to figure it all out on your own. I'll give you the practical tools to become a better boss, one conversation at a time.</p>
+  <img class="final-photo" src="/funnel/media/george-circle.jpg" alt="George Stern">
+  <div class="final-name">George Stern</div>
   <form class="optin dark" action="/funnel/thank-you/" method="get" onsubmit="return go(event)">
-    <input type="email" required placeholder="Your best email" aria-label="Email address">
-    <button class="btn btn-light" type="submit">Get it free</button>
+    <input type="email" required placeholder="Your email address" aria-label="Email address">
+    <button class="btn btn-light" type="submit">Get my copy</button>
   </form>
   <p class="fine light">60 pages. Practical advice. Completely free.</p>
 </div></section>
