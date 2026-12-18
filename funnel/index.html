@@ -412,6 +412,29 @@ br.hb { display: none; }
 .hero2 h1 .hh-d, .hero2 h1 .hh-m { color: #fff; }
 .hero2 h1 .hh-m { display: none; }
 @media (max-width: 560px) { .hero2 h1 .hh-d { display: none; } .hero2 h1 .hh-m { display: inline; } }
+/* press strip v2 */
+.press { padding: 22px 0; }
+.press-row { display: block; }
+.press-track { display: flex; }
+.press-set { display: flex; align-items: center; gap: 44px; }
+.press-set.dup { display: none; }
+@media (max-width: 900px) {
+  .press { padding: 16px 0 18px; }
+  .press .wrap { flex-direction: column; gap: 10px; padding: 0; }
+  .press p { font-size: 11px; }
+  .press-row { width: 100%; overflow: hidden; -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 14%, #000 86%, transparent 100%); mask-image: linear-gradient(90deg, transparent 0, #000 14%, #000 86%, transparent 100%); }
+  .press-track { width: max-content; animation: press-scroll 26s linear infinite; }
+  .press-set, .press-set.dup { display: flex; gap: 0; }
+  .press-set span { padding: 0 22px; font-size: 20px; white-space: nowrap; }
+}
+@keyframes press-scroll { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+@media (max-width: 900px) and (prefers-reduced-motion: reduce) {
+  .press-row { -webkit-mask-image: none; mask-image: none; }
+  .press-track { animation: none; width: auto; justify-content: center; }
+  .press-set { flex-wrap: wrap; justify-content: center; row-gap: 8px; }
+  .press-set.dup { display: none; }
+}
+@media (max-width: 900px) { .press-set span { font-size: 22px; } } @media (max-width: 560px) { .press-set span { font-size: 18px; } }
 </style></head><body>
 <div class="concept"><b>Concept funnel</b> by Sam Mantini<span class="c-long"> for George Stern Leadership. Not live, and the form doesn't collect emails</span><span class="c-short"> · not live</span>.</div>
 
@@ -444,7 +467,7 @@ br.hb { display: none; }
 
 <section class="press"><div class="wrap">
   <p>As featured in</p>
-  <div class="press-row"><span class="p-fortune">FORTUNE</span><span class="p-npr">NPR</span><span class="p-neo">Neo Financial</span><span class="p-az">azfamily</span></div>
+  <div class="press-row"><div class="press-track"><div class="press-set"><span class="p-fortune">FORTUNE</span><span class="p-npr">NPR</span><span class="p-neo">Neo Financial</span><span class="p-az">azfamily</span></div><div class="press-set dup" aria-hidden="true"><span class="p-fortune">FORTUNE</span><span class="p-npr">NPR</span><span class="p-neo">Neo Financial</span><span class="p-az">azfamily</span></div></div></div>
 </div></section>
 
 <section class="sec inside"><div class="wrap">
