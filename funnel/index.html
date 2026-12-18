@@ -488,25 +488,211 @@ br.hb { display: none; }
   .final h2 { white-space: nowrap; }
   .final-lead { max-width: 760px; }
 }
+/* ===== hero v3 (hx) ===== */
+.hx { padding: 56px 0 60px; }
+.hx .hx-h1 { font-size: 58px; line-height: 1.08; margin: 14px auto 40px; max-width: none; }
+.hx .hx-h1 br.hxb { display: none; }
+.hx-grid { display: grid; grid-template-columns: 330px minmax(0, 520px); gap: 56px; justify-content: center; align-items: center; text-align: left; }
+.hx-book img { width: 100%; height: auto; display: block; }
+.hx-intro { font-size: 15px; font-weight: 700; letter-spacing: 1.2px; text-transform: uppercase; color: #8FC39A; margin: 0 0 14px; }
+.hx-list ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
+.hx-list li { display: flex; align-items: center; gap: 12px; font-family: 'Raleway'; font-weight: 700; font-size: 24px; line-height: 1.25; color: #fff; }
+.hx-list i { flex: none; width: 28px; height: 28px; border-radius: 50%; background: #8FC39A; display: grid; place-items: center; }
+.hx-list svg { width: 16px; height: 16px; fill: none; stroke: var(--forest); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+.hx-sent { font-size: 18px; line-height: 1.55; color: #C3D6C8; font-weight: 400; margin: 22px 0 0; max-width: 500px; }
+.hx-form { margin: 26px 0 0; max-width: none; border: 0; }
+.hx-form .btn-light { white-space: nowrap; font-size: 16px; padding: 15px 26px; }
+.hx-proof { font-size: 14.5px; color: #A7C8AE; margin: 16px 0 0; }
+.hx-proof b { color: #fff; }
+@media (max-width: 900px) {
+  .hx .hx-h1 { font-size: min(52px, calc((100vw - 48px) / 8.9)); }
+  .hx .hx-h1 br.hxb { display: inline; }
+  .hx-grid { grid-template-columns: 240px minmax(0, 1fr); gap: 32px; }
+  .hx-list li { font-size: 20px; }
+  .hx-sent { font-size: 16.5px; }
+}
+@media (max-width: 560px) {
+  .hx { padding: 36px 0 40px; }
+  .hx .hx-h1 { font-size: min(44px, calc((100vw - 44px) / 8.9)); margin: 12px auto 26px; }
+  .hx-grid { grid-template-columns: 126px minmax(0, 1fr); gap: 16px; align-items: center; }
+  .hx-right { display: contents; }
+  .hx-book { grid-column: 1; grid-row: 1; }
+  .hx-list { grid-column: 2; grid-row: 1; }
+  .hx-sent, .hx-form, .hx-proof { grid-column: 1 / -1; }
+  .hx-intro { font-size: 11.5px; letter-spacing: 1px; margin-bottom: 10px; }
+  .hx-list ul { gap: 10px; }
+  .hx-list li { font-size: 16px; gap: 9px; align-items: flex-start; }
+  .hx-list i { width: 21px; height: 21px; margin-top: 0; }
+  .hx-list svg { width: 12px; height: 12px; }
+  .hx-sent { font-size: 16px; margin: 20px 0 0; text-align: center; max-width: none; text-wrap: balance; }
+  .hx-form { margin-top: 18px; flex-direction: row; padding: 6px; }
+  .hx-form input { padding: 0 8px; font-size: 15px; }
+  .hx-form .btn-light { width: auto; font-size: 15px; padding: 13px 16px; }
+  .hx-proof { text-align: center; font-size: 13.5px; margin-top: 14px; text-wrap: balance; }
+}
+.hx-proof { text-wrap: balance; }
+@media (max-width: 560px) {
+  .hx-sent { grid-row: 2; margin-top: 18px; }
+  .hx-form { grid-row: 3; margin-top: 16px; }
+  .hx-proof { grid-row: 4; }
+  .hx-intro { font-size: 10.5px; letter-spacing: .6px; white-space: nowrap; }
+  .hx .hx-h1 { margin-bottom: 22px; }
+}
+@media (max-width: 380px) { .hx-intro { font-size: 9.8px; letter-spacing: .3px; } .hx-list li { font-size: 15px; } }
+@media (min-width: 561px) { .hx-proof { text-wrap: wrap; font-size: 14px; } }
+/* ===== sample pages v2 (sp) ===== */
+.sp-row { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 26px; margin-top: 8px; }
+.sp { container-type: inline-size; margin: 0; display: flex; flex-direction: column; align-items: center; }
+.sp:nth-child(odd) .sp-page { transform: rotate(-1deg); }
+.sp:nth-child(even) .sp-page { transform: rotate(1deg); }
+.sp-page { font-size: calc(100cqw / 22.5); width: 100%; aspect-ratio: 2 / 3; background: #FFFEFA; border-radius: 0.348em; box-shadow: 0 1px 0.174em rgba(22,40,29,.08), 0 1.217em 2.609em -1.217em rgba(22,40,29,.28); padding: 1.913em 1.739em 1.217em; display: flex; flex-direction: column; overflow: hidden; text-align: left; font-family: 'Open Sans', sans-serif; color: var(--ink); }
+.sp-tag { font-size: 0.870em; font-weight: 700; letter-spacing: 0.122em; text-transform: uppercase; color: var(--green); margin-bottom: 0.522em; }
+.sp-page h4 { font-family: 'Raleway'; font-weight: 800; font-size: 1.565em; line-height: 1.2; color: var(--forest); margin: 0 0 1.217em; padding-bottom: 1.043em; border-bottom: 0.174em solid #E4ECE6; }
+.sp-body { flex: 1; display: flex; flex-direction: column; justify-content: center; gap: 1.043em; min-height: 0; }
+.sp-flow { display: flex; align-items: center; justify-content: space-between; gap: 0.348em; }
+.sp-flow span { flex: 1; text-align: center; background: #E8F1EA; color: var(--forest); font-size: 0.913em; font-weight: 700; padding: 0.522em 0.174em; border-radius: 0.522em; }
+.sp-flow i { font-style: normal; color: var(--green); font-size: 0.957em; }
+.sp-bubble { background: #F3F6F2; border-left: 0.261em solid var(--green); padding: 0.783em 0.870em; font-size: 1.000em; line-height: 1.45; color: #34443A; border-radius: 0 0.522em 0.522em 0; font-style: italic; }
+.sp-tips { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.435em; }
+.sp-tips li { font-size: 1.000em; line-height: 1.35; color: #34443A; padding-left: 1.391em; position: relative; }
+.sp-tips li::before { content: ""; position: absolute; left: 0.174em; top: 0.435em; width: 0.609em; height: 0.609em; border-radius: 50%; background: var(--green); }
+.sp-agenda { display: grid; gap: 0.522em; }
+.sp-agenda div { display: flex; align-items: center; gap: 0.870em; background: #F3F6F2; border-radius: 0.522em; padding: 0.522em 0.696em; }
+.sp-agenda b { width: 2.609em; height: 2.087em; border-radius: 0.435em; background: var(--green); color: #fff; font-size: 0.957em; display: grid; place-items: center; font-family: 'Raleway'; flex: none; }
+.sp-agenda b::after { content: "m"; font-weight: 600; font-size: 0.783em; margin-left: 1px; }
+.sp-agenda span { font-size: 1.043em; font-weight: 600; color: var(--forest); }
+.sp-ladder { display: grid; gap: 0.609em; }
+.sp-ladder div { width: var(--w); background: var(--c); border-radius: 0.435em; padding: 0.609em 0.783em; }
+.sp-ladder span { font-size: 1.000em; font-weight: 700; color: var(--forest); }
+.sp-ladder .dk span, .sp-ladder div:nth-child(4) span { color: #fff; }
+.sp-matrix { display: grid; grid-template-columns: 1.391em 1fr; grid-template-rows: 1fr auto; gap: 0.348em 0.522em; }
+.sp-matrix .ax { font-size: 0.826em; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; color: var(--muted); }
+.sp-matrix .ax.y { writing-mode: vertical-rl; transform: rotate(180deg); text-align: center; grid-row: 1; grid-column: 1; }
+.sp-matrix .ax.x { grid-row: 2; grid-column: 2; text-align: center; }
+.sp-grid { grid-row: 1; grid-column: 2; display: grid; grid-template-columns: 1fr 1fr; gap: 0.435em; }
+.sp-grid .q { aspect-ratio: 1.55; border-radius: 0.522em; display: grid; place-items: center; text-align: center; font-size: 1.000em; font-weight: 700; padding: 0.348em; }
+.sp-grid .a { background: #DCEBDF; color: var(--forest); }
+.sp-grid .b { background: #4E8B5E; color: #fff; }
+.sp-grid .c { background: #F1E3DC; color: #7A3B26; }
+.sp-grid .d { background: #BFDAC5; color: var(--forest); }
+.sp-rem { margin-top: 1.043em; background: var(--forest); color: #fff; border-radius: 0.609em; padding: 0.696em 0.870em; font-size: 1.000em; line-height: 1.35; }
+.sp-rem b { display: block; font-size: 0.783em; letter-spacing: 0.113em; text-transform: uppercase; color: #8FC39A; margin-bottom: 0.174em; }
+.sp-foot { display: flex; justify-content: space-between; margin-top: 0.870em; padding-top: 0.696em; border-top: 1px solid #E4ECE6; font-size: 0.783em; letter-spacing: .0.522em; text-transform: uppercase; color: #8A978E; font-weight: 600; }
+.sp figcaption { margin-top: 18px; font-family: 'Raleway'; font-weight: 700; font-size: 15.5px; color: var(--forest); text-align: center; white-space: nowrap; }
+.inside .pages-more { text-align: center; margin-top: 30px; font-size: 16px; color: var(--muted); }
+.sp-note { text-align: center; font-size: 12px; color: #98A59C; margin: 6px 0 0; }
+@media (max-width: 1080px) { .sp figcaption { font-size: 14px; } }
+@media (max-width: 900px) { .sp-row { grid-template-columns: repeat(2, minmax(0, 300px)); justify-content: center; row-gap: 34px; } .sp figcaption { font-size: 15.5px; } }
+@media (max-width: 560px) {
+  .sp-row { display: grid; grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: 76%; gap: 16px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; margin: 0 -24px; padding: 6px 24px 10px; justify-content: start; }
+  .sp-row::-webkit-scrollbar { display: none; }
+  .sp { scroll-snap-align: center; }
+  .sp figcaption { font-size: 15px; }
+  .inside .pages-more { font-size: 15px; text-wrap: balance; margin-top: 18px; }
+}
+.sp-row { gap: 22px; } .inside .wrap { max-width: 1180px; }
+.sp-agenda { gap: 0.4em; }
+.sp-agenda div { padding: 0.3em 0.6em; }
+.sp-agenda b { height: 1.9em; }
+.sp-ladder { gap: 0.42em; }
+.sp-ladder div { padding: 0.42em 0.7em; }
+.sp-body { gap: 0.9em; }
+.sp-page h4 { margin-bottom: 1em; padding-bottom: 0.85em; }
+.sp-matrix { grid-template-columns: 1.4em minmax(0, 1fr); width: 100%; }
+.sp-grid { grid-template-columns: minmax(0,1fr) minmax(0,1fr); min-width: 0; }
+.sp-grid .q { min-width: 0; }
+.sp-matrix .ax { position: static; left: auto; top: auto; bottom: auto; transform-origin: center; } .sp-matrix .ax.x { transform: none; } .sp-matrix .ax.y { transform: rotate(180deg); align-self: center; }
+
+/* review carousel (shared with thank-you) */
+.mq-btn { width: 42px; height: 42px; border-radius: 50%; border: 1px solid var(--line); background: #fff; color: var(--forest); font-size: 18px; cursor: pointer; display: grid; place-items: center; }
+.mq-btn:hover { background: var(--forest); color: #fff; border-color: var(--forest); }
+.mq-track { display: grid; grid-auto-flow: column; grid-auto-columns: calc((100% - 32px) / 3); gap: 16px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; padding-bottom: 4px; }
+.mq-track::-webkit-scrollbar { display: none; }
+.mq-track .quote { scroll-snap-align: start; margin: 0; }
+@media (max-width: 900px) { .mq-track { grid-auto-columns: calc((100% - 16px) / 2); } }
+@media (max-width: 560px) {
+  .mq-track { grid-auto-columns: 86%; }
+  .mq-btn { width: 38px; height: 38px; }
+}
+
+/* single-row review carousel with side arrows */
+.qc { display: grid; grid-template-columns: 44px minmax(0,1fr) 44px; gap: 14px; align-items: center; }
+.qc .mq-track { grid-auto-columns: calc((100% - 32px) / 3); align-items: stretch; }
+.qc .quote { display: flex; flex-direction: column; }
+.qc .quote .who { margin-top: auto; }
+@media (max-width: 900px) { .qc .mq-track { grid-auto-columns: calc((100% - 16px) / 2); } }
+@media (max-width: 560px) {
+  .qc { grid-template-columns: 34px minmax(0,1fr) 34px; gap: 8px; }
+  .qc .mq-track { grid-auto-columns: 100%; }
+  .qc .mq-btn { width: 34px; height: 34px; font-size: 15px; }
+  .qc .quote { padding: 22px 18px; }
+}
+/* single-row review carousel with side arrows */
+.qc { display: grid; grid-template-columns: 44px minmax(0,1fr) 44px; gap: 14px; align-items: center; }
+.qc .mq-track { grid-auto-columns: calc((100% - 32px) / 3); align-items: stretch; }
+.qc .quote { display: flex; flex-direction: column; }
+.qc .quote .who { margin-top: auto; }
+@media (max-width: 900px) { .qc .mq-track { grid-auto-columns: calc((100% - 16px) / 2); } }
+@media (max-width: 560px) {
+  .qc { grid-template-columns: 34px minmax(0,1fr) 34px; gap: 8px; }
+  .qc .mq-track { grid-auto-columns: 100%; }
+  .qc .mq-btn { width: 34px; height: 34px; font-size: 15px; }
+  .qc .quote { padding: 22px 18px; }
+}
+/* meet v2 */
+.meet { padding: 80px 0; }
+.meet-grid { align-items: center; gap: 56px; }
+.meet .photo img { width: 100%; aspect-ratio: 4/5; object-fit: cover; border-radius: 22px; display: block; }
+.meet h2 { font-size: min(34px, 2.45vw); line-height: 1.18; margin: 10px 0 14px; }
+.meet h2 span { color: #8FC39A; }
+.meet h2 br { display: inline; }
+.meet-lead { font-size: 17px; line-height: 1.6; margin-bottom: 22px; max-width: 600px; }
+.tiles { gap: 10px; margin-bottom: 24px; }
+.tile { padding: 12px 14px; }
+.tile svg { width: 24px; height: 24px; margin-bottom: 6px; }
+.tile b { font-size: 15.5px; }
+.tile span { font-size: 13px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.stats { padding-top: 20px; align-items: start; }
+.stats small { display: block; font-size: 11.5px; color: #7E9686; margin-top: 3px; letter-spacing: .3px; }
+@media (max-width: 900px) { .meet h2 { font-size: 30px; } }
+@media (max-width: 560px) {
+  .meet { padding: 52px 0; }
+  .meet h2 { font-size: min(27px, calc((100vw - 48px) / 12.4)); text-wrap: balance; }
+  .meet h2 br { display: none; }
+  .meet h2 span { display: block; }
+  .meet-lead { font-size: 16px; }
+  .tile { padding: 11px 12px; }
+  .tile b { font-size: 14.5px; }
+  .tile span { font-size: 12.5px; }
+  .stats span { white-space: normal; }
+}
+.meet-lead { text-wrap: pretty; }
+/* score banner matches the review card width when the carousel has side arrows */
+@media (max-width: 560px) { .cream .score { margin-left: 42px; margin-right: 42px; padding-left: 16px; padding-right: 16px; } }
 </style></head><body>
 <div class="concept"><b>Concept funnel</b> by Sam Mantini<span class="c-long"> for George Stern Leadership. Not live, and the form doesn't collect emails</span><span class="c-short"> · not live</span>.<a class="c-btn" href="/funnel/thank-you/">Thank you page →</a></div>
 
-<section class="hero2"><div class="wrap">
+<section class="hero2 hx"><div class="wrap">
   <div class="eyebrow light center-eb">Free 60-page handbook</div>
-  <h1><span class="hh-d">Be the boss</span><span class="hh-m">How to be a boss</span><br class="hb"> <span>worth working for.</span></h1>
-  <div class="h2-row">
-    <div class="book-stage">
-      <div class="book"><img class="cover-img" src="/funnel/media/better-boss-cover-v2.webp" alt="The Better Boss Handbook by George Stern"></div>
+  <h1 class="hx-h1">Be the boss<br class="hxb"> <span>worth working for.</span></h1>
+  <div class="hx-grid">
+    <div class="hx-book"><img class="cover-img" src="/funnel/media/better-boss-cover-v2.webp" alt="The Better Boss Handbook by George Stern"></div>
+    <div class="hx-right">
+      <div class="hx-list">
+        <p class="hx-intro">Practical tools to help you:</p>
+        <ul>
+          <li><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></i>Master difficult conversations</li>
+          <li><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></i>Communicate with confidence</li>
+          <li><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></i>Bring out the best in your team</li>
+        </ul>
+      </div>
+      <p class="hx-sent">Build a team that respects you, trusts you and wants to succeed alongside you.</p>
+      <form class="optin hx-form" id="get" action="/funnel/thank-you/" method="get" onsubmit="return go(event)">
+        <input type="email" required placeholder="Your best email" aria-label="Email address">
+        <button class="btn btn-light" type="submit">Get my copy</button>
+      </form>
+      <p class="hx-proof">Join the <b>1.8 million+ people</b> who follow George across social media and email.</p>
     </div>
-    <div class="h2-copy">
-      <p>Master <b>difficult conversations</b>, <b>communicate with confidence</b> and build a team that respects you, trusts you and wants to succeed alongside you.</p>
-    </div>
-  <form class="optin hero-form" id="get" action="/funnel/thank-you/" method="get" onsubmit="return go(event)">
-    <input type="email" required placeholder="Your best email" aria-label="Email address">
-    <button class="btn btn-light" type="submit">Get it free</button>
-  </form>
-  <div class="h2-fine">60 pages. Practical advice. Completely free.</div>
-  <div class="proof light"><p>Join <b>1.7 million leaders</b> who learn from George every week.</p></div>
   </div>
 </div></section>
 
@@ -517,79 +703,99 @@ br.hb { display: none; }
 
 <section class="sec inside"><div class="wrap">
   <div class="sec-h center"><div class="eyebrow">A peek inside</div><h2>Real problems.<br class="mb"> Practical solutions.</h2></div>
-  <div class="pages">
-    <figure class="pg">
-      <div class="pg-sheet">
-        <div class="pg-tag">Cheat sheet 07</div>
+  <div class="sp-row">
+    <figure class="sp">
+      <div class="sp-page">
+        <div class="sp-tag">Feedback</div>
         <h4>Giving hard feedback</h4>
-        <div class="flow"><span>Situation</span><i>→</i><span>Behavior</span><i>→</i><span>Impact</span></div>
-        <div class="bubble">"In today's meeting, you cut Maya off twice. The team stopped sharing ideas."</div>
-        <div class="lines"><i></i><i class="s"></i></div>
+        <div class="sp-body">
+          <div class="sp-flow"><span>Situation</span><i>→</i><span>Behavior</span><i>→</i><span>Impact</span></div>
+          <div class="sp-bubble">"In today's meeting, you cut Maya off twice. The team stopped sharing ideas."</div>
+          <ul class="sp-tips"><li>Be specific, not general.</li><li>Do it soon, in private.</li></ul>
+        </div>
+        <div class="sp-rem"><b>Remember</b>Address the behavior, not the person.</div>
+        <div class="sp-foot"><span>The Better Boss Handbook</span><span>14</span></div>
       </div>
-      <figcaption>Say it clearly, without the drama.</figcaption>
+      <figcaption>Give feedback without friction.</figcaption>
     </figure>
-    <figure class="pg">
-      <div class="pg-sheet">
-        <div class="pg-tag">Cheat sheet 12</div>
+    <figure class="sp">
+      <div class="sp-page">
+        <div class="sp-tag">One-on-ones</div>
         <h4>The 30-minute 1:1</h4>
-        <div class="agenda">
-          <div><b>5</b><span>Wins</span></div>
-          <div><b>10</b><span>Blockers</span></div>
-          <div><b>10</b><span>Growth</span></div>
-          <div><b>5</b><span>Next steps</span></div>
+        <div class="sp-body">
+          <div class="sp-agenda">
+            <div><b>5</b><span>Wins</span></div>
+            <div><b>10</b><span>Blockers</span></div>
+            <div><b>10</b><span>Growth</span></div>
+            <div><b>5</b><span>Next steps</span></div>
+          </div>
+          <ul class="sp-tips"><li>Let them set the agenda.</li><li>End with one clear action.</li></ul>
         </div>
-        <div class="lines"><i></i><i class="s"></i></div>
+        <div class="sp-rem"><b>Remember</b>Listen more than you speak.</div>
+        <div class="sp-foot"><span>The Better Boss Handbook</span><span>22</span></div>
       </div>
-      <figcaption>The meeting your team actually wants.</figcaption>
+      <figcaption>Make every 1:1 count.</figcaption>
     </figure>
-    <figure class="pg">
-      <div class="pg-sheet">
-        <div class="pg-tag">Cheat sheet 21</div>
+    <figure class="sp">
+      <div class="sp-page">
+        <div class="sp-tag">Delegation</div>
         <h4>How much to delegate</h4>
-        <div class="ladder">
-          <div style="--w:30%"><span>Tell</span></div>
-          <div style="--w:47%"><span>Consult</span></div>
-          <div style="--w:64%"><span>Agree</span></div>
-          <div style="--w:82%"><span>Advise</span></div>
-          <div style="--w:100%"><span>Delegate</span></div>
+        <div class="sp-body">
+          <div class="sp-ladder">
+            <div style="--w:36%;--c:#DCEBDF"><span>Tell</span></div>
+            <div style="--w:52%;--c:#BFDAC5"><span>Consult</span></div>
+            <div style="--w:68%;--c:#9DC6A6"><span>Agree</span></div>
+            <div style="--w:84%;--c:#6FA87C"><span>Advise</span></div>
+            <div style="--w:100%;--c:#4E8B5E" class="dk"><span>Delegate</span></div>
+          </div>
         </div>
+        <div class="sp-rem"><b>Remember</b>Give people ownership, not just instructions.</div>
+        <div class="sp-foot"><span>The Better Boss Handbook</span><span>37</span></div>
       </div>
-      <figcaption>Hand it off without hovering.</figcaption>
+      <figcaption>Delegate without micromanaging.</figcaption>
     </figure>
-    <figure class="pg">
-      <div class="pg-sheet">
-        <div class="pg-tag">Cheat sheet 33</div>
+    <figure class="sp">
+      <div class="sp-page">
+        <div class="sp-tag">Performance</div>
         <h4>Results vs. behavior</h4>
-        <div class="matrix">
-          <div class="q q1">Coach</div><div class="q q2">Promote</div>
-          <div class="q q3">Part ways</div><div class="q q4">Address now</div>
-          <span class="ax y">Behavior</span><span class="ax x">Results</span>
+        <div class="sp-body">
+          <div class="sp-matrix">
+            <span class="ax y">Behavior</span>
+            <div class="sp-grid">
+              <div class="q a">Coach</div><div class="q b">Promote</div>
+              <div class="q c">Part ways</div><div class="q d">Address now</div>
+            </div>
+            <span class="ax x">Results</span>
+          </div>
         </div>
+        <div class="sp-rem"><b>Remember</b>Consider both performance and how it is achieved.</div>
+        <div class="sp-foot"><span>The Better Boss Handbook</span><span>48</span></div>
       </div>
-      <figcaption>Know exactly when to step in.</figcaption>
+      <figcaption>Know when to take action.</figcaption>
     </figure>
   </div>
-  <p class="pages-more">+ 56 more, from hiring to managing up.</p>
+  <p class="pages-more">60 pages of practical advice for the everyday challenges of being the boss.</p>
+  <p class="sp-note">Illustrative sample pages for this concept.</p>
 </div></section>
 
 <section class="sec meet"><div class="wrap meet-grid">
   <div class="photo"><img src="/funnel/media/george-meet.jpg" alt="George Stern"></div>
   <div>
     <div class="eyebrow light">Meet George</div>
-    <h2>He's been the boss.<br class="mb"> He's had the bad ones too.</h2>
-    <p class="meet-lead">Business, government, a fire crew. Now he shares what works with 1.7 million people.</p>
+    <h2>Leadership isn&rsquo;t just what he teaches.<br> <span>It&rsquo;s what he&rsquo;s lived.</span></h2>
+    <p class="meet-lead">From advising Fortune 500 executives to running businesses and serving his community, George shares practical lessons drawn from real leadership experience.</p>
     <div class="tiles">
-      <div class="tile"><svg viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg><b>McKinsey</b><span>Consultant</span></div>
-      <div class="tile"><svg viewBox="0 0 24 24"><path d="M3 9l9-5 9 5-9 5z"/><path d="M7 11v5c2.5 2 7.5 2 10 0v-5"/></svg><b>Harvard Law</b><span>Graduate</span></div>
-      <div class="tile"><svg viewBox="0 0 24 24"><path d="M3 21h18M5 21V10M19 21V10M9 21v-7h6v7M2 10l10-6 10 6"/></svg><b>White House</b><span>Obama administration alum</span></div>
-      <div class="tile"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3"/><circle cx="17" cy="9" r="2.5"/><path d="M3 20c0-3.5 2.7-6 6-6s6 2.5 6 6M15 14.5c3 0 6 1.8 6 5.5"/></svg><b>Elected leader</b><span>100+ person agency</span></div>
-      <div class="tile"><svg viewBox="0 0 24 24"><path d="M4 20V10l5 3V8l5 3V4h6v16z"/></svg><b>Two-time CEO</b><span>Buys and grows businesses</span></div>
+      <div class="tile"><svg viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg><b>McKinsey</b><span>Fortune 500 advisor</span></div>
+      <div class="tile"><svg viewBox="0 0 24 24"><path d="M3 9l9-5 9 5-9 5z"/><path d="M7 11v5c2.5 2 7.5 2 10 0v-5"/></svg><b>Harvard Law</b><span>Law graduate</span></div>
+      <div class="tile"><svg viewBox="0 0 24 24"><path d="M3 21h18M5 21V10M19 21V10M9 21v-7h6v7M2 10l10-6 10 6"/></svg><b>White House</b><span>Obama alumnus</span></div>
+      <div class="tile"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3"/><circle cx="17" cy="9" r="2.5"/><path d="M3 20c0-3.5 2.7-6 6-6s6 2.5 6 6M15 14.5c3 0 6 1.8 6 5.5"/></svg><b>Elected official</b><span>Public sector leader</span></div>
+      <div class="tile"><svg viewBox="0 0 24 24"><path d="M4 20V10l5 3V8l5 3V4h6v16z"/></svg><b>Entrepreneur</b><span>Founder &amp; CEO</span></div>
       <div class="tile"><svg viewBox="0 0 24 24"><path d="M12 3c1 4 6 6 6 11a6 6 0 0 1-12 0c0-3 2-4 2-7 2 1 3 3 3 5 1-2 1-6 1-9z"/></svg><b>Firefighter</b><span>Long-time volunteer</span></div>
     </div>
     <div class="stats">
-      <div><b>1.7M</b><span>Followers</span></div>
-      <div><b>4</b><span>National awards</span></div>
-      <div><b>#9</b><span>US leadership</span></div>
+      <div><b>1.8M+</b><span>Across social &amp; email</span></div>
+      <div><b>4</b><span>National innovation awards</span></div>
+      <div><b>#10</b><span>Leadership influencer</span><small>Favikon 2026</small></div>
     </div>
   </div>
 </div></section>
@@ -601,10 +807,22 @@ br.hb { display: none; }
     <div class="score-dots"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
     <p>Every Cohort 1 survey respondent scored it 10/10 for recommending it to another manager.</p>
   </div>
-  <div class="quotes">
-    <div class="quote rv"><div class="qm">&ldquo;</div><p>I learned more about management and leadership from George than I did from years of HR training.</p><div class="who"><span class="ini">CS</span><div><b>Cody Swanson</b>Experienced Manager · Worked with George</div></div></div>
-    <div class="quote rv"><div class="qm">&ldquo;</div><p>The most impactful part of this program for me was learning how to handle conflict.</p><div class="who"><span class="ini">RT</span><div><b>Roxy Todd</b>Facilities Manager · Cohort 1</div></div></div>
-    <div class="quote rv"><div class="qm">&ldquo;</div><p>The kind of message that stays with you long after the session ends.</p><div class="who"><span class="ini">JH</span><div><b>Jeff Haars</b>VP &amp; Program Manager, Amentum · Heard George speak</div></div></div>
+  <div class="qc">
+    <button type="button" class="mq-btn" data-d="-1" aria-label="Previous reviews">&larr;</button>
+    <div class="mq-track" id="mq">
+      <div class="quote rv"><div class="qm">&ldquo;</div><p>I learned more about management and leadership from George than I did from years of HR training.</p><div class="who"><span class="ini">CS</span><div><b>Cody Swanson</b>Experienced Manager · Worked with George</div></div></div>
+      <div class="quote rv"><div class="qm">&ldquo;</div><p>The most impactful part of this program for me was learning how to handle conflict.</p><div class="who"><span class="ini">RT</span><div><b>Roxy Todd</b>Facilities Manager · Cohort 1</div></div></div>
+      <div class="quote rv"><div class="qm">&ldquo;</div><p>The kind of message that stays with you long after the session ends.</p><div class="who"><span class="ini">JH</span><div><b>Jeff Haars</b>VP &amp; Program Manager, Amentum · Heard George speak</div></div></div>
+      <div class="quote rv"><div class="qm">&ldquo;</div><p>Nothing felt overly theoretical.</p><div class="who"><span class="ini">AJ</span><div><b>Andy Jacques</b>Senior Director · Cohort 1</div></div></div>
+      <div class="quote rv"><div class="qm">&ldquo;</div><p>I highly recommend the Better Bosses Cohort and would participate again.</p><div class="who"><span class="ini">LO</span><div><b>Linda Onorevole</b>Executive Director · Cohort 1</div></div></div>
+      <div class="quote rv"><div class="qm">&ldquo;</div><p>He&rsquo;s the rare manager who is genuinely kind while still holding his people accountable.</p><div class="who"><span class="ini">VA</span><div><b>Val Abramovich</b>Private and Public Sector Leader</div></div></div>
+      <div class="quote rv"><div class="qm">&ldquo;</div><p>George has a way of making you feel seen, heard, and capable of more.</p><div class="who"><span class="ini">DV</span><div><b>Dora Vanourek</b>Founder</div></div></div>
+      <div class="quote rv"><div class="qm">&ldquo;</div><p>He brings clear frameworks, not just pep talks, and knows how to tailor them to real-world situations.</p><div class="who"><span class="ini">SM</span><div><b>Skyler McKinley</b>Small Business Owner</div></div></div>
+      <div class="quote rv"><div class="qm">&ldquo;</div><p>I can always count on him to really dig in, hear me, and help me problem solve to navigate through it smoothly.</p><div class="who"><span class="ini">ND</span><div><b>Nick Downer</b>Finance Executive</div></div></div>
+      <div class="quote rv"><div class="qm">&ldquo;</div><p>George has a rare ability to mix high-energy motivation with practical insights on productivity and leadership.</p><div class="who"><span class="ini">EC</span><div><b>Erin Chamberlain</b>Chamber of Commerce Director</div></div></div>
+      <div class="quote rv"><div class="qm">&ldquo;</div><p>George understands building up leaders.</p><div class="who"><span class="ini">VB</span><div><b>Véronique Barrot</b>Education Founder</div></div></div>
+    </div>
+    <button type="button" class="mq-btn" data-d="1" aria-label="Next reviews">&rarr;</button>
   </div>
 </div></section>
 
@@ -624,6 +842,9 @@ br.hb { display: none; }
 <footer class="foot">Concept by Sam Mantini · Content and credentials from leadershipgs.com and published press</footer>
 <script>
 function go(e){e.preventDefault();location.href='/funnel/thank-you/';return false;}
+</script>
+<script>
+(function(){var t=document.getElementById('mq');document.querySelectorAll('.mq-btn').forEach(function(b){b.addEventListener('click',function(){var c=t.querySelector('.quote');var step=c.offsetWidth+16;var d=+b.dataset.d;var max=t.scrollWidth-t.clientWidth-2;if(d>0&&t.scrollLeft>=max){t.scrollTo({left:0,behavior:'smooth'});}else if(d<0&&t.scrollLeft<=2){t.scrollTo({left:t.scrollWidth,behavior:'smooth'});}else{t.scrollBy({left:d*step,behavior:'smooth'});}});});})();
 </script>
 
 </body></html>
