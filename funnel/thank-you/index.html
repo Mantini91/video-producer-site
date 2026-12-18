@@ -669,6 +669,27 @@ br.hb { display: none; }
 .meet-lead { text-wrap: pretty; }
 /* score banner matches the review card width when the carousel has side arrows */
 @media (max-width: 560px) { .cream .score { margin-left: 42px; margin-right: 42px; padding-left: 16px; padding-right: 16px; } }
+.hx-opt { display: flex; align-items: center; gap: 9px; margin-top: 14px; font-size: 14px; color: #C3D6C8; cursor: pointer; line-height: 1.4; }
+.hx-opt input { appearance: none; -webkit-appearance: none; flex: none; width: 18px; height: 18px; margin: 0; border: 1.5px solid #8FC39A; border-radius: 4px; background: transparent; display: grid; place-items: center; cursor: pointer; }
+.hx-opt input:checked { background: #8FC39A; }
+.hx-opt input:checked::after { content: ""; width: 5px; height: 9px; border: solid var(--forest); border-width: 0 2px 2px 0; transform: translateY(-1px) rotate(45deg); }
+.hx-opt input:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+.hx-proof { margin-top: 12px; }
+@media (max-width: 560px) {
+  .hx-opt { grid-column: 1 / -1; grid-row: 4; justify-content: center; font-size: 13.5px; margin-top: 12px; }
+  .hx-proof { grid-row: 5; }
+}
+@media (max-width: 560px) { .hx-opt { font-size: 13px; } .hx-opt span { text-wrap: balance; } }
+/* mobile: sentence under headline, form right under book + bullets */
+@media (max-width: 560px) {
+  .hx .hx-h1 { margin-bottom: 14px; }
+  .hx-sent { grid-row: 1; margin: 0 0 8px; font-size: 16px; }
+  .hx-book, .hx-list { grid-row: 2; }
+  .hx-form { grid-row: 3; margin-top: 18px; }
+  .hx-opt { grid-row: 4; }
+  .hx-proof { grid-row: 5; }
+}
+@media (max-width: 560px) { .hx-opt { justify-self: center; text-align: left; max-width: 100%; } }
 /* thank-you v2 */
 .ty2 { background: radial-gradient(900px 500px at 50% 0%, #24442F 0%, var(--forest) 65%); color: #fff; text-align: center; padding: 64px 0 56px; }
 .ty2-check { width: 64px; height: 64px; border-radius: 50%; background: #8FC39A; color: var(--forest); font-size: 30px; font-weight: 800; display: grid; place-items: center; margin: 0 auto 20px; box-shadow: 0 0 0 10px rgba(143,195,154,.15); }
