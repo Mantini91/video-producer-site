@@ -739,7 +739,7 @@ body { background: #0E1318; margin: 0; }
   ['play','pause','ended','seeked','loadedmetadata'].forEach(function(ev){ v.addEventListener(ev,function(){ state(); sync(); }); });
   v.addEventListener('timeupdate',sync);
   seek.addEventListener('input',function(){ dragging=true; sync(); });
-  seek.addEventListener('change',function(){ if(v.duration){ v.currentTime=seek.value/1000*v.duration; } dragging=false; sync(); });
+  seek.addEventListener('change',function(){ if(v.duration){ v.currentTime=seek.value/1000*v.duration; } dragging=false; sync(); play(); });
   fs.addEventListener('click',function(){
     if(v.webkitEnterFullscreen&&!f.requestFullscreen){ v.controls=true; v.webkitEnterFullscreen(); return; }
     if(document.fullscreenElement){ document.exitFullscreen(); return; }
