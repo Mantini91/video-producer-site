@@ -681,6 +681,20 @@ body { background: #0E1318; margin: 0; }
 
 /* paused mid-video: the overlay button resumes */
 .gp-video-frame.resume .gp-video-play span::after { content: 'Resume video'; }
+
+/* custom minimal video controls: shown only when paused */
+.gp-video-frame video { cursor: pointer; }
+.gp-vbar { position: absolute; left: 0; right: 0; bottom: 0; z-index: 3; display: none; align-items: center; gap: 12px; padding: 22px 18px 14px; background: linear-gradient(180deg, transparent, rgba(0,0,0,.6)); color: #fff; font: 600 13px/1 Poppins, sans-serif; }
+.gp-video-frame.resume .gp-vbar { display: flex; }
+.gp-video-frame.resume .gp-video-play { display: flex; z-index: 2; padding-bottom: 64px; }
+.gp-vt { font-variant-numeric: tabular-nums; min-width: 36px; text-align: center; text-shadow: 0 1px 6px rgba(0,0,0,.5); }
+.gp-vseek { flex: 1; -webkit-appearance: none; appearance: none; height: 5px; border-radius: 99px; background: linear-gradient(90deg, #3FD69C var(--p,0%), rgba(255,255,255,.35) var(--p,0%)); outline: none; cursor: pointer; margin: 0; }
+.gp-vseek::-webkit-slider-thumb { -webkit-appearance: none; width: 18px; height: 18px; border-radius: 50%; background: #fff; box-shadow: 0 1px 6px rgba(0,0,0,.4); }
+.gp-vseek::-moz-range-thumb { width: 18px; height: 18px; border: 0; border-radius: 50%; background: #fff; }
+.gp-vfs { width: 34px; height: 34px; border: 0; background: transparent; color: #fff; cursor: pointer; padding: 6px; flex: none; }
+.gp-vfs svg { width: 100%; height: 100%; }
+.gp-video-frame.isfs { border-radius: 0; }
+@media (max-width: 560px) { .gp-vbar { gap: 8px; padding: 16px 10px 8px; font-size: 11.5px; } .gp-video-frame.resume .gp-video-play { padding-bottom: 46px; } .gp-vfs { width: 30px; height: 30px; } }
 </style>
 </head>
 <body>
@@ -707,23 +721,33 @@ body { background: #0E1318; margin: 0; }
   document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!modal.hidden) close();});
 })();
 (function(){
+  // Hero video with its own minimal controls: nothing on screen while it plays; tap to pause;
+  // when paused, a Resume button, a scrub bar and full screen appear.
   var v=document.getElementById('gp-video'), b=document.getElementById('gp-video-play'), f=document.getElementById('video');
   if(!v||!b) return;
-  // Always start playback from our own button (a direct tap), and bring that button back whenever
-  // the video is paused or leaves full screen, so there is always a reliable way to resume.
-  function start(){
-    f.classList.add('playing'); f.classList.remove('resume'); v.controls=true;
-    var p=v.play();
-    if(p&&p.catch) p.catch(function(){ var t=v.currentTime||0; v.load(); try{ v.currentTime=t; }catch(e){} var q=v.play(); if(q&&q.catch) q.catch(function(){ showButton(); }); });
-  }
-  function showButton(){ if(!v.paused) return; f.classList.remove('playing'); if(v.currentTime>0&&!v.ended) f.classList.add('resume'); else f.classList.remove('resume'); v.controls=false; }
-  b.addEventListener('click',start);
-  v.addEventListener('play',function(){ f.classList.add('playing'); f.classList.remove('resume'); v.controls=true; });
-  v.addEventListener('pause',function(){ setTimeout(function(){ if(v.paused&&!v.seeking) showButton(); },250); });
-  v.addEventListener('ended',showButton);
-  v.addEventListener('webkitendfullscreen',function(){ setTimeout(showButton,300); });
-  document.addEventListener('fullscreenchange',function(){ if(!document.fullscreenElement) setTimeout(showButton,300); });
-  document.addEventListener('webkitfullscreenchange',function(){ if(!document.webkitFullscreenElement) setTimeout(showButton,300); });
+  v.controls=false; v.removeAttribute('controls');
+  var bar=document.createElement('div'); bar.className='gp-vbar';
+  bar.innerHTML='<span class="gp-vt" id="gp-vt">0:00</span><input type="range" class="gp-vseek" id="gp-vseek" min="0" max="1000" value="0" step="1" aria-label="Seek"><span class="gp-vt" id="gp-vd">4:58</span><button type="button" class="gp-vfs" id="gp-vfs" aria-label="Full screen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>';
+  f.appendChild(bar);
+  var seek=bar.querySelector('#gp-vseek'), vt=bar.querySelector('#gp-vt'), vd=bar.querySelector('#gp-vd'), fs=bar.querySelector('#gp-vfs'), dragging=false;
+  function fmt(t){t=Math.max(0,Math.floor(t||0));return Math.floor(t/60)+':'+('0'+t%60).slice(-2);}
+  function sync(){ if(!dragging&&v.duration){ seek.value=Math.round(v.currentTime/v.duration*1000); } vt.textContent=fmt(dragging&&v.duration?seek.value/1000*v.duration:v.currentTime); if(v.duration) vd.textContent=fmt(v.duration); seek.style.setProperty('--p',(seek.value/10)+'%'); }
+  function state(){ var p=v.paused; f.classList.toggle('playing',!p); f.classList.toggle('resume',p&&v.currentTime>0&&!v.ended); f.classList.toggle('started',v.currentTime>0||!p); }
+  function play(){ var p=v.play(); if(p&&p.catch) p.catch(function(){ var t=v.currentTime||0; v.load(); try{v.currentTime=t;}catch(e){} v.play().catch(function(){}); }); }
+  b.addEventListener('click',function(e){ e.stopPropagation(); play(); });
+  v.addEventListener('click',function(){ if(!v.paused) v.pause(); });
+  ['play','pause','ended','seeked','loadedmetadata'].forEach(function(ev){ v.addEventListener(ev,function(){ state(); sync(); }); });
+  v.addEventListener('timeupdate',sync);
+  seek.addEventListener('input',function(){ dragging=true; sync(); });
+  seek.addEventListener('change',function(){ if(v.duration){ v.currentTime=seek.value/1000*v.duration; } dragging=false; sync(); });
+  fs.addEventListener('click',function(){
+    if(v.webkitEnterFullscreen&&!f.requestFullscreen){ v.controls=true; v.webkitEnterFullscreen(); return; }
+    if(document.fullscreenElement){ document.exitFullscreen(); return; }
+    if(f.requestFullscreen) f.requestFullscreen(); else if(v.webkitEnterFullscreen){ v.controls=true; v.webkitEnterFullscreen(); }
+  });
+  v.addEventListener('webkitendfullscreen',function(){ v.controls=false; setTimeout(function(){ state(); sync(); },200); });
+  v.addEventListener('webkitbeginfullscreen',function(){ v.controls=true; });
+  document.addEventListener('fullscreenchange',function(){ f.classList.toggle('isfs',document.fullscreenElement===f); state(); });
 })();
 (function(){
   document.querySelectorAll('.gp-person .ph img').forEach(function(img){
