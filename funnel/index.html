@@ -690,6 +690,70 @@ br.hb { display: none; }
   .hx-proof { grid-row: 5; }
 }
 @media (max-width: 560px) { .hx-opt { justify-self: center; text-align: left; max-width: 100%; } }
+
+/* ===== Better Boss Handbook sample pages v3 (bbh, from Sam's spec) ===== */
+
+.bbh-strip{--ink:#16281f;--body:#3a4a41;--mute:#7d8a82;--g1:#eaf3ed;--g2:#d9eadf;--g3:#bfdcc8;--g4:#9cc6a8;--g5:#6ba67c;--g6:#4d8b5f;--g7:#2f6b45;--paper:#fffefa;--clay1:#f3e2dc;--clay2:#7c3425;
+  display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:36px;align-items:start}
+.bbh-strip figure{margin:0}
+.bbh-strip figcaption{margin-top:28px;text-align:center;font:800 clamp(17px,1.34vw,24px)/1.25 Raleway,sans-serif;letter-spacing:-.02em;color:var(--ink);font-feature-settings:"lnum"}
+/* The page: 6 x 9 in. Every size inside is a multiple of --u, 1/576 of the page width. */
+.bbh-page{container-type:inline-size;aspect-ratio:6/9;background:var(--paper);border-radius:3px;overflow:hidden;box-shadow:0 1px 2px rgba(22,40,31,.16),0 18px 40px -12px rgba(22,40,31,.28)}
+.bbh-in{--u:calc(100cqw / 576);position:relative;box-sizing:border-box;width:100%;height:100%;display:flex;flex-direction:column;justify-content:space-between;padding:calc(50*var(--u)) calc(56*var(--u)) calc(30*var(--u));color:var(--body);font:400 calc(15*var(--u))/1.4 "Open Sans",sans-serif}
+.bbh-in *{box-sizing:border-box;margin:0}
+/* gutter shading on the spine side, chapter tab on the outer edge */
+.bbh-in::before{content:"";position:absolute;inset:0 auto 0 0;width:9%;background:linear-gradient(90deg,rgba(22,40,31,.13),rgba(22,40,31,.035) 35%,transparent);pointer-events:none}
+.bbh-left::before{inset:0 0 0 auto;transform:scaleX(-1)}
+.bbh-tab{position:absolute;right:0;top:calc(196*var(--u));width:calc(25*var(--u));height:calc(158*var(--u));background:var(--g6);color:#fff;border-radius:calc(6*var(--u)) 0 0 calc(6*var(--u));writing-mode:vertical-rl;display:flex;align-items:center;justify-content:center;font:700 calc(11.5*var(--u))/1 "Open Sans",sans-serif;letter-spacing:.04em}
+.bbh-left .bbh-tab{right:auto;left:0;transform:rotate(180deg)}
+.bbh-eye{font:700 calc(13.5*var(--u))/1 "Open Sans",sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--g6)}
+.bbh-in h2{margin-top:calc(11*var(--u));font:800 calc(39*var(--u))/1.08 Raleway,sans-serif;letter-spacing:-.03em;color:var(--ink);font-feature-settings:"lnum"}
+.bbh-rule{height:calc(4*var(--u));background:var(--g2);margin-top:calc(17*var(--u))}
+.bbh-lead{margin-top:calc(15*var(--u))!important;font-size:calc(17.5*var(--u));line-height:1.42;color:var(--ink)}
+.bbh-in svg{display:block;width:100%;height:auto;overflow:visible}
+.bbh-in svg text{font-family:"Open Sans",sans-serif;font-feature-settings:"lnum"}
+.bbh-in svg .h{font-family:Raleway,sans-serif;font-weight:800;letter-spacing:-.02em}
+.bbh-ico{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.bbh-rem{background:var(--ink);color:#fff;border-radius:calc(12*var(--u));padding:calc(14*var(--u)) calc(20*var(--u)) calc(16*var(--u));font-size:calc(18*var(--u));line-height:1.35}
+.bbh-rem b{display:block;margin-bottom:calc(4*var(--u));font-size:calc(12.5*var(--u));letter-spacing:.12em;color:var(--g4)}
+.bbh-src{margin-top:calc(9*var(--u))!important;font-size:calc(9.5*var(--u));line-height:1.35;color:var(--mute)}
+.bbh-foot{display:flex;justify-content:space-between;border-top:calc(1.5*var(--u)) solid var(--g2);padding-top:calc(11*var(--u));font-size:calc(12*var(--u));line-height:1.2;color:var(--mute)}
+.bbh-foot b{font-weight:700;font-size:calc(13.5*var(--u));color:var(--ink)}
+/* small shared parts */
+.bbh-sub{font:800 calc(16*var(--u))/1.2 Raleway,sans-serif;color:var(--ink);margin-bottom:calc(9*var(--u))!important}
+.bbh-swap{display:grid;grid-template-columns:1fr calc(26*var(--u)) 1.12fr;row-gap:calc(8*var(--u));align-items:center}
+.bbh-swap>*{border-radius:calc(9*var(--u));padding:calc(10*var(--u)) calc(13*var(--u));font-size:calc(14.5*var(--u));line-height:1.3}
+.bbh-no{background:var(--clay1);color:var(--clay2)}
+.bbh-yes{background:var(--g3);color:var(--ink);font-weight:600}
+.bbh-swap .bbh-to{padding:0 calc(5*var(--u));color:var(--g6)}
+.bbh-three{display:grid;grid-template-columns:repeat(3,1fr);gap:calc(10*var(--u))}
+.bbh-three div{background:var(--g1);border-radius:calc(10*var(--u));padding:calc(12*var(--u)) calc(12*var(--u));font-size:calc(13.5*var(--u));line-height:1.32;color:var(--ink)}
+.bbh-three svg{width:calc(24*var(--u));height:calc(24*var(--u));color:var(--g6);margin-bottom:calc(6*var(--u))}
+@media(max-width:1000px){.bbh-strip{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.bbh-strip{grid-template-columns:minmax(0,1fr)}}
+
+.inside .bbh-strip { margin-top: 8px; }
+.bbh-strip .bbh-page { cursor: zoom-in; transition: transform .2s, box-shadow .2s; }
+.bbh-strip .bbh-page:hover { transform: translateY(-3px); }
+.bbh-strip .bbh-page:focus-visible { outline: 3px solid var(--green); outline-offset: 4px; }
+.bbh-hint { text-align: center; font-size: 13px; color: #98A59C; margin: 14px 0 0; }
+.bbh-lb { position: fixed; inset: 0; z-index: 1000; background: rgba(14,23,18,.72); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); display: flex; align-items: center; justify-content: center; padding: 20px; }
+.bbh-lb[hidden] { display: none; }
+.bbh-lb-box { width: min(92vw, calc((100vh - 40px) * 6 / 9)); width: min(92vw, calc((100dvh - 40px) * 6 / 9)); }
+.bbh-lb-box .bbh-page { cursor: default; box-shadow: 0 30px 80px rgba(0,0,0,.45); }
+.bbh-lb-x { position: absolute; top: 14px; right: 16px; width: 42px; height: 42px; border-radius: 50%; border: 1px solid rgba(255,255,255,.3); background: rgba(14,23,18,.85); color: #fff; font-size: 24px; line-height: 1; cursor: pointer; }
+@media (max-width: 560px) {
+  .bbh-strip { grid-template-columns: none !important; grid-auto-flow: column; grid-auto-columns: 84%; gap: 16px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; margin: 0 -24px; padding: 6px 24px 12px; }
+  .bbh-strip::-webkit-scrollbar { display: none; }
+  .bbh-strip figure { scroll-snap-align: center; }
+  .bbh-hint { margin-top: 8px; }
+}
+
+.bbh-lb-box{--ink:#16281f;--body:#3a4a41;--mute:#7d8a82;--g1:#eaf3ed;--g2:#d9eadf;--g3:#bfdcc8;--g4:#9cc6a8;--g5:#6ba67c;--g6:#4d8b5f;--g7:#2f6b45;--paper:#fffefa;--clay1:#f3e2dc;--clay2:#7c3425}
+@media (min-width: 1200px) { .bbh-strip figcaption { white-space: nowrap; } }
+@media (min-width: 1200px) { .bbh-strip figure { container-type: inline-size; } .bbh-strip figcaption { font-size: min(21px, calc(100cqw / 17.2)); } }
+
+@media (min-width: 1001px) and (max-width: 1199px) { .bbh-strip figcaption { font-size: 16px; text-wrap: balance; } }
 </style></head><body>
 <div class="concept"><b>Concept funnel</b> by Sam Mantini<span class="c-long"> for George Stern Leadership. Not live, and the form doesn't collect emails</span><span class="c-short"> · not live</span>.<a class="c-btn" href="/funnel/thank-you/">Thank you page →</a></div>
 
@@ -725,77 +789,54 @@ br.hb { display: none; }
 
 <section class="sec inside"><div class="wrap">
   <div class="sec-h center"><div class="eyebrow">A peek inside</div><h2>Real problems.<br class="mb"> Practical solutions.</h2></div>
-  <div class="sp-row">
-    <figure class="sp">
-      <div class="sp-page">
-        <div class="sp-tag">Feedback</div>
-        <h4>Giving hard feedback</h4>
-        <div class="sp-body">
-          <div class="sp-flow"><span>Situation</span><i>→</i><span>Behavior</span><i>→</i><span>Impact</span></div>
-          <div class="sp-bubble">"In today's meeting, you cut Maya off twice. The team stopped sharing ideas."</div>
-          <ul class="sp-tips"><li>Be specific, not general.</li><li>Do it soon, in private.</li></ul>
-        </div>
-        <div class="sp-rem"><b>Remember</b>Address the behavior, not the person.</div>
-        <div class="sp-foot"><span>The Better Boss Handbook</span><span>14</span></div>
-      </div>
-      <figcaption>Give feedback without friction.</figcaption>
-    </figure>
-    <figure class="sp">
-      <div class="sp-page">
-        <div class="sp-tag">One-on-ones</div>
-        <h4>The 30-minute 1:1</h4>
-        <div class="sp-body">
-          <div class="sp-agenda">
-            <div><b>5</b><span>Wins</span></div>
-            <div><b>10</b><span>Blockers</span></div>
-            <div><b>10</b><span>Growth</span></div>
-            <div><b>5</b><span>Next steps</span></div>
-          </div>
-          <ul class="sp-tips"><li>Let them set the agenda.</li><li>End with one clear action.</li></ul>
-        </div>
-        <div class="sp-rem"><b>Remember</b>Listen more than you speak.</div>
-        <div class="sp-foot"><span>The Better Boss Handbook</span><span>22</span></div>
-      </div>
-      <figcaption>Make every 1:1 count.</figcaption>
-    </figure>
-    <figure class="sp">
-      <div class="sp-page">
-        <div class="sp-tag">Delegation</div>
-        <h4>How much to delegate</h4>
-        <div class="sp-body">
-          <div class="sp-ladder">
-            <div style="--w:36%;--c:#DCEBDF"><span>Tell</span></div>
-            <div style="--w:52%;--c:#BFDAC5"><span>Consult</span></div>
-            <div style="--w:68%;--c:#9DC6A6"><span>Agree</span></div>
-            <div style="--w:84%;--c:#6FA87C"><span>Advise</span></div>
-            <div style="--w:100%;--c:#4E8B5E" class="dk"><span>Delegate</span></div>
-          </div>
-        </div>
-        <div class="sp-rem"><b>Remember</b>Give people ownership, not just instructions.</div>
-        <div class="sp-foot"><span>The Better Boss Handbook</span><span>37</span></div>
-      </div>
-      <figcaption>Delegate without micromanaging.</figcaption>
-    </figure>
-    <figure class="sp">
-      <div class="sp-page">
-        <div class="sp-tag">Performance</div>
-        <h4>Results vs. behavior</h4>
-        <div class="sp-body">
-          <div class="sp-matrix">
-            <span class="ax y">Behavior</span>
-            <div class="sp-grid">
-              <div class="q a">Coach</div><div class="q b">Promote</div>
-              <div class="q c">Part ways</div><div class="q d">Address now</div>
-            </div>
-            <span class="ax x">Results</span>
-          </div>
-        </div>
-        <div class="sp-rem"><b>Remember</b>Consider both performance and how it is achieved.</div>
-        <div class="sp-foot"><span>The Better Boss Handbook</span><span>48</span></div>
-      </div>
-      <figcaption>Know when to take action.</figcaption>
-    </figure>
-  </div>
+  <div class="bbh-strip">
+<figure>
+<div class="bbh-page"><div class="bbh-in bbh-right">
+<div class="bbh-tab" aria-hidden="true">Grow as a Leader</div>
+<header><p class="bbh-eye">Chapter 26 · Feedback</p><h2>Giving hard feedback</h2><div class="bbh-rule"></div><p class="bbh-lead">Say what happened and what it caused. Then stop.</p></header>
+<svg viewBox="0 0 464 345" role="img" aria-label="Situation, behavior and impact, each matched to one part of a sentence of feedback"><path d="M128 46h42m-8-7 8 7-8 7" fill="none" stroke="var(--g5)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><circle cx="76" cy="46" r="42" fill="var(--g2)"/><g class="bbh-ico" transform="translate(56 26) scale(1.667)" style="color:var(--g7)"><rect x="3" y="5" width="18" height="16" rx="2.5"/><path d="M3 10h18M8 2.5v4M16 2.5v4M12 13.5v3l2 1"/></g><text x="76" y="113" font-size="20" class="h" fill="var(--ink)" text-anchor="middle">Situation</text><text x="76" y="132" font-size="13.5" fill="var(--body)" text-anchor="middle">When and where</text><path d="M76 142v22" stroke="var(--g5)" stroke-width="2.5" stroke-dasharray="1 6" stroke-linecap="round"/><path d="M284 46h42m-8-7 8 7-8 7" fill="none" stroke="var(--g5)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><circle cx="232" cy="46" r="42" fill="var(--g4)"/><g class="bbh-ico" transform="translate(212 26) scale(1.667)" style="color:var(--ink)"><path d="M2 12s3.6-6.5 10-6.5S22 12 22 12s-3.6 6.5-10 6.5S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></g><text x="232" y="113" font-size="20" class="h" fill="var(--ink)" text-anchor="middle">Behavior</text><text x="232" y="132" font-size="13.5" fill="var(--body)" text-anchor="middle">What you saw</text><path d="M232 142v22" stroke="var(--g5)" stroke-width="2.5" stroke-dasharray="1 6" stroke-linecap="round"/><circle cx="388" cy="46" r="42" fill="var(--g6)"/><g class="bbh-ico" transform="translate(368 26) scale(1.667)" style="color:#fff"><circle cx="12" cy="12" r="1.6" fill="currentColor"/><circle cx="12" cy="12" r="5.6"/><circle cx="12" cy="12" r="10"/></g><text x="388" y="113" font-size="20" class="h" fill="var(--ink)" text-anchor="middle">Impact</text><text x="388" y="132" font-size="13.5" fill="var(--body)" text-anchor="middle">What it caused</text><path d="M388 142v22" stroke="var(--g5)" stroke-width="2.5" stroke-dasharray="1 6" stroke-linecap="round"/><clipPath id="bbh-b"><rect y="168" width="464" height="98" rx="16"/></clipPath><path d="M66 262h38l-26 28Z" fill="var(--g2)"/><g clip-path="url(#bbh-b)"><rect x="0" y="168" width="154" height="98" fill="var(--g2)"/><text x="77" y="212" font-size="17" font-weight="700" fill="var(--ink)" text-anchor="middle">“In today’s</text><text x="77" y="234" font-size="17" font-weight="700" fill="var(--ink)" text-anchor="middle">meeting,</text><rect x="154" y="168" width="156" height="98" fill="var(--g4)"/><text x="232" y="212" font-size="17" font-weight="700" fill="var(--ink)" text-anchor="middle">you cut Maya</text><text x="232" y="234" font-size="17" font-weight="700" fill="var(--ink)" text-anchor="middle">off twice.</text><rect x="310" y="168" width="154" height="98" fill="var(--g6)"/><text x="387" y="200" font-size="17" font-weight="700" fill="#fff" text-anchor="middle">The team</text><text x="387" y="222" font-size="17" font-weight="700" fill="#fff" text-anchor="middle">stopped</text><text x="387" y="244" font-size="17" font-weight="700" fill="#fff" text-anchor="middle">sharing ideas.”</text></g><g transform="translate(72 342) scale(1.15)" fill="var(--ink)"><circle cx="0" cy="-34" r="11"/><path d="M-18 0v-5a18 16 0 0 1 36 0v5Z"/></g><g transform="translate(392 342) scale(1.15)" fill="var(--g4)"><circle cx="0" cy="-34" r="11"/><path d="M-18 0v-5a18 16 0 0 1 36 0v5Z"/></g><text x="232" y="326" font-size="14" font-weight="600" fill="var(--g7)" text-anchor="middle">Say it soon, and in private.</text><path d="M0 343h464" stroke="var(--g2)" stroke-width="2.5"/></svg>
+<div class="bbh-swap"><div class="bbh-no">“You never listen.”</div><div class="bbh-to"><svg viewBox="0 0 24 24" class="bbh-ico" aria-hidden="true"><path d="M3 12h17m-6-6 6 6-6 6"/></svg></div><div class="bbh-yes">“You cut Maya off twice.”</div><div class="bbh-no">“Do better.”</div><div class="bbh-to"><svg viewBox="0 0 24 24" class="bbh-ico" aria-hidden="true"><path d="M3 12h17m-6-6 6 6-6 6"/></svg></div><div class="bbh-yes">“Next time, let Maya finish.”</div></div>
+<div><div class="bbh-rem"><b>REMEMBER</b>Address the behavior, not the person.</div><p class="bbh-src">Situation-Behavior-Impact (SBI)™ is a feedback model from the Center for Creative Leadership.</p></div>
+<footer class="bbh-foot"><span>Give feedback people can use</span><b>123</b></footer>
+</div></div>
+<figcaption>Give feedback without friction.</figcaption>
+</figure>
+<figure>
+<div class="bbh-page"><div class="bbh-in bbh-left">
+<div class="bbh-tab" aria-hidden="true">Grow as a Leader</div>
+<header><p class="bbh-eye">Chapter 24 · One-on-ones</p><h2>The 30-minute 1:1</h2><div class="bbh-rule"></div><p class="bbh-lead">It’s their half hour, not your status update.</p></header>
+<svg viewBox="0 0 464 326" role="img" aria-label="A 30-minute dial: 5 minutes of wins, 10 of blockers, 10 of growth, 5 of next steps"><path d="M235.6,40A132 132 0 0 1 344.5,102.9L300.2,130.1A80 80 0 0 0 234.2,92Z" fill="var(--g3)"/><g class="bbh-ico" transform="translate(269 64.2) scale(1.333)" style="color:var(--ink)"><path d="m12 3 2.7 5.7 6.3.8-4.6 4.3 1.2 6.2-5.6-3.1L6.4 20l1.2-6.2L3 9.5l6.3-.8Z"/></g><path d="M348.1,109.1A132 132 0 0 1 235.6,304L234.2,252A80 80 0 0 0 302.3,133.9Z" fill="var(--g5)"/><g class="bbh-ico" transform="translate(307.8 209) scale(1.333)" style="color:#fff"><path d="M3 20.5h18M6 20.5 11 4h2l5 16.5M8 14.5h8M9.5 9.5h5"/></g><path d="M228.4,304A132 132 0 0 1 115.9,109.1L161.7,133.9A80 80 0 0 0 229.8,252Z" fill="var(--g7)"/><g class="bbh-ico" transform="translate(124.19999999999999 209) scale(1.333)" style="color:#fff"><path d="M12 21v-9M12 13c0-4.5-3-7-8-7 0 4.8 3 7 8 7ZM12 11c0-4 2.8-6.5 8-6.5 0 4.5-3 6.5-8 6.5Z"/></g><path d="M119.5,102.9A132 132 0 0 1 228.4,40L229.8,92A80 80 0 0 0 163.8,130.1Z" fill="var(--g4)"/><g class="bbh-ico" transform="translate(163 64.2) scale(1.333)" style="color:var(--ink)"><circle cx="12" cy="12" r="9.5"/><path d="m7.5 12.3 3.1 3.1 6-6.4"/></g><path d="M232,34L232,25" stroke="var(--g6)" stroke-width="2.5" stroke-linecap="round"/><path d="M260.7,37L261.5,33.1" stroke="var(--g3)" stroke-width="1.5" stroke-linecap="round"/><path d="M288.1,45.9L289.8,42.3" stroke="var(--g3)" stroke-width="1.5" stroke-linecap="round"/><path d="M313.1,60.4L315.5,57.1" stroke="var(--g3)" stroke-width="1.5" stroke-linecap="round"/><path d="M334.6,79.7L337.5,77" stroke="var(--g3)" stroke-width="1.5" stroke-linecap="round"/><path d="M351.5,103L359.3,98.5" stroke="var(--g6)" stroke-width="2.5" stroke-linecap="round"/><path d="M363.2,129.4L367.1,128.1" stroke="var(--g3)" stroke-width="1.5" stroke-linecap="round"/><path d="M369.2,157.6L373.2,157.2" stroke="var(--g3)" stroke-width="1.5" stroke-linecap="round"/><path d="M369.2,186.4L373.2,186.8" stroke="var(--g3)" stroke-width="1.5" stroke-linecap="round"/><path d="M363.2,214.6L367.1,215.9" stroke="var(--g3)" stroke-width="1.5" stroke-linecap="round"/><path d="M351.5,241L359.3,245.5" stroke="var(--g6)" stroke-width="2.5" stroke-linecap="round"/><path d="M334.6,264.3L337.5,267" stroke="var(--g3)" stroke-width="1.5" stroke-linecap="round"/><path d="M313.1,283.6L315.5,286.9" stroke="var(--g3)" stroke-width="1.5" stroke-linecap="round"/><path d="M288.1,298.1L289.8,301.7" stroke="var(--g3)" stroke-width="1.5" stroke-linecap="round"/><path d="M260.7,307L261.5,310.9" stroke="var(--g3)" stroke-width="1.5" stroke-linecap="round"/><path d="M232,310L232,319" stroke="var(--g6)" stroke-width="2.5" stroke-linecap="round"/><path d="M203.3,307L202.5,310.9" stroke="var(--g3)" stroke-width="1.5" stroke-linecap="round"/><path d="M175.9,298.1L174.2,301.7" stroke="var(--g3)" stroke-width="1.5" stroke-linecap="round"/><path d="M150.9,283.6L148.5,286.9" stroke="var(--g3)" stroke-width="1.5" stroke-linecap="round"/><path d="M129.4,264.3L126.5,267" stroke="var(--g3)" stroke-width="1.5" stroke-linecap="round"/><path d="M112.5,241L104.7,245.5" stroke="var(--g6)" stroke-width="2.5" stroke-linecap="round"/><path d="M100.8,214.6L96.9,215.9" stroke="var(--g3)" stroke-width="1.5" stroke-linecap="round"/><path d="M94.8,186.4L90.8,186.8" stroke="var(--g3)" stroke-width="1.5" stroke-linecap="round"/><path d="M94.8,157.6L90.8,157.2" stroke="var(--g3)" stroke-width="1.5" stroke-linecap="round"/><path d="M100.8,129.4L96.9,128.1" stroke="var(--g3)" stroke-width="1.5" stroke-linecap="round"/><path d="M112.5,103L104.7,98.5" stroke="var(--g6)" stroke-width="2.5" stroke-linecap="round"/><path d="M129.4,79.7L126.5,77" stroke="var(--g3)" stroke-width="1.5" stroke-linecap="round"/><path d="M150.9,60.4L148.5,57.1" stroke="var(--g3)" stroke-width="1.5" stroke-linecap="round"/><path d="M175.9,45.9L174.2,42.3" stroke="var(--g3)" stroke-width="1.5" stroke-linecap="round"/><path d="M203.3,37L202.5,33.1" stroke="var(--g3)" stroke-width="1.5" stroke-linecap="round"/><text x="232" y="184" font-size="58" class="h" fill="var(--ink)" text-anchor="middle">30</text><text x="232" y="206" font-size="15" fill="var(--body)" text-anchor="middle">minutes</text><text x="464" y="28" font-size="21" class="h" fill="var(--ink)" text-anchor="end">Wins</text><text x="464" y="46" font-size="13" font-weight="700" fill="var(--g6)" text-anchor="end">5 min</text><text x="464" y="64" font-size="12.5" fill="var(--body)" text-anchor="end">“What went well?”</text><text x="464" y="262" font-size="21" class="h" fill="var(--ink)" text-anchor="end">Blockers</text><text x="464" y="280" font-size="13" font-weight="700" fill="var(--g6)" text-anchor="end">10 min</text><text x="464" y="298" font-size="12.5" fill="var(--body)" text-anchor="end">“What would make</text><text x="464" y="314" font-size="12.5" fill="var(--body)" text-anchor="end">that easier?”</text><text x="0" y="262" font-size="21" class="h" fill="var(--ink)" text-anchor="start">Growth</text><text x="0" y="280" font-size="13" font-weight="700" fill="var(--g6)" text-anchor="start">10 min</text><text x="0" y="298" font-size="12.5" fill="var(--body)" text-anchor="start">“What do you want</text><text x="0" y="314" font-size="12.5" fill="var(--body)" text-anchor="start">to learn next?”</text><text x="0" y="28" font-size="21" class="h" fill="var(--ink)" text-anchor="start">Next steps</text><text x="0" y="46" font-size="13" font-weight="700" fill="var(--g6)" text-anchor="start">5 min</text><text x="0" y="64" font-size="12.5" fill="var(--body)" text-anchor="start">“Who does what,</text><text x="0" y="80" font-size="12.5" fill="var(--body)" text-anchor="start">by when?”</text></svg>
+<svg viewBox="0 0 464 86" role="img" aria-label="They do most of the talking"><text x="0" y="14" font-size="16" class="h" fill="var(--ink)">Who does the talking</text><rect y="28" width="348" height="42" rx="10" fill="var(--g6)"/><rect x="354" y="28" width="110" height="42" rx="10" fill="var(--g2)"/><text x="18" y="55" font-size="17" font-weight="700" fill="#fff">Them</text><text x="372" y="55" font-size="17" font-weight="700" fill="var(--ink)">You</text></svg>
+<div class="bbh-three" style="grid-template-columns:1fr 1fr"><div><svg viewBox="0 0 24 24" class="bbh-ico" aria-hidden="true"><path d="M21 15a3 3 0 0 1-3 3H9l-5 4V6a3 3 0 0 1 3-3h11a3 3 0 0 1 3 3Z"/></svg><b>Let them</b> set the agenda.</div><div><svg viewBox="0 0 24 24" class="bbh-ico" aria-hidden="true"><path d="M5 21.5V3M5 4h13l-3 4.5 3 4.5H5"/></svg><b>End</b> with one clear action.</div></div>
+<div><div class="bbh-rem"><b>REMEMBER</b>Listen more than you speak.</div></div>
+<footer class="bbh-foot"><b>114</b><span>THE BETTER BOSS HANDBOOK</span></footer>
+</div></div>
+<figcaption>Make every 1:1 count.</figcaption>
+</figure>
+<figure>
+<div class="bbh-page"><div class="bbh-in bbh-right">
+<div class="bbh-tab" aria-hidden="true">Grow as a Leader</div>
+<header><p class="bbh-eye">Chapter 27 · Delegation</p><h2>How much to delegate</h2><div class="bbh-rule"></div><p class="bbh-lead">It isn’t all or nothing. Pick a level, and say it out loud.</p></header>
+<svg viewBox="0 0 464 336" role="img" aria-label="Five levels of delegation. Their share of the decision grows from Tell to Delegate"><rect x="0" y="44" width="86" height="210" rx="10" fill="var(--g1)"/><rect x="0" y="224.6" width="86" height="29.4" rx="10" fill="var(--g2)"/><text x="43" y="282" font-size="18" class="h" fill="var(--ink)" text-anchor="middle">Tell</text><text x="43" y="302" font-size="12" fill="var(--body)" text-anchor="middle">“Here’s what</text><text x="43" y="317.5" font-size="12" fill="var(--body)" text-anchor="middle">we’re doing.”</text><g transform="translate(43 224.6) scale(0.95)" fill="var(--g6)"><circle cx="0" cy="-34" r="11"/><path d="M-18 0v-5a18 16 0 0 1 36 0v5Z"/></g><rect x="94.5" y="44" width="86" height="210" rx="10" fill="var(--g1)"/><rect x="94.5" y="182.6" width="86" height="71.4" rx="10" fill="var(--g3)"/><text x="137.5" y="282" font-size="18" class="h" fill="var(--ink)" text-anchor="middle">Consult</text><text x="137.5" y="302" font-size="12" fill="var(--body)" text-anchor="middle">“What do you</text><text x="137.5" y="317.5" font-size="12" fill="var(--body)" text-anchor="middle">think? Then</text><text x="137.5" y="333" font-size="12" fill="var(--body)" text-anchor="middle">I’ll decide.”</text><rect x="189" y="44" width="86" height="210" rx="10" fill="var(--g1)"/><rect x="189" y="138.5" width="86" height="115.5" rx="10" fill="var(--g4)"/><text x="232" y="282" font-size="18" class="h" fill="var(--ink)" text-anchor="middle">Agree</text><text x="232" y="302" font-size="12" fill="var(--body)" text-anchor="middle">“Let’s decide</text><text x="232" y="317.5" font-size="12" fill="var(--body)" text-anchor="middle">together.”</text><rect x="283.5" y="44" width="86" height="210" rx="10" fill="var(--g1)"/><rect x="283.5" y="92.3" width="86" height="161.7" rx="10" fill="var(--g5)"/><text x="326.5" y="282" font-size="18" class="h" fill="var(--ink)" text-anchor="middle">Advise</text><text x="326.5" y="302" font-size="12" fill="var(--body)" text-anchor="middle">“Here’s my</text><text x="326.5" y="317.5" font-size="12" fill="var(--body)" text-anchor="middle">advice. It’s</text><text x="326.5" y="333" font-size="12" fill="var(--body)" text-anchor="middle">your call.”</text><rect x="378" y="44" width="86" height="210" rx="10" fill="var(--g1)"/><rect x="378" y="44.0" width="86" height="210.0" rx="10" fill="var(--g7)"/><text x="421" y="282" font-size="18" class="h" fill="var(--ink)" text-anchor="middle">Delegate</text><text x="421" y="302" font-size="12" fill="var(--body)" text-anchor="middle">“Run with</text><text x="421" y="317.5" font-size="12" fill="var(--body)" text-anchor="middle">this.”</text><g transform="translate(421 44) scale(0.95)" fill="var(--ink)"><circle cx="0" cy="-34" r="11"/><path d="M-18 0v-5a18 16 0 0 1 36 0v5Z"/></g><text x="43" y="76" font-size="14.5" font-weight="700" fill="var(--g7)" text-anchor="middle">You</text><text x="43" y="94" font-size="14.5" font-weight="700" fill="var(--g7)" text-anchor="middle">decide</text><text x="421" y="166" font-size="14.5" font-weight="700" fill="#fff" text-anchor="middle">They</text><text x="421" y="184" font-size="14.5" font-weight="700" fill="#fff" text-anchor="middle">decide</text><path d="M62 176C120 150 250 96 346 36" fill="none" stroke="var(--g6)" stroke-width="3" stroke-dasharray="1 7" stroke-linecap="round"/><path d="m341 32 13-1-6 11" fill="none" stroke="var(--g6)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+<div><p class="bbh-sub">Before you hand it over</p><div class="bbh-three"><div><svg viewBox="0 0 24 24" class="bbh-ico" aria-hidden="true"><path d="M5 21.5V3M5 4h13l-3 4.5 3 4.5H5"/></svg><b>The goal.</b> They can say it back to you.</div><div><svg viewBox="0 0 24 24" class="bbh-ico" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2.5"/><path d="M3 10h18M8 2.5v4M16 2.5v4M12 13.5v3l2 1"/></svg><b>The deadline.</b> How they get there is up to them.</div><div><svg viewBox="0 0 24 24" class="bbh-ico" aria-hidden="true"><path d="M21 15a3 3 0 0 1-3 3H9l-5 4V6a3 3 0 0 1 3-3h11a3 3 0 0 1 3 3Z"/></svg><b>The check-in.</b> Agree on it now, so you don’t hover.</div></div></div>
+<div><div class="bbh-rem"><b>REMEMBER</b>Give people ownership, not just instructions.</div><p class="bbh-src">Adapted from “The 7 Levels of Delegation” by Jurgen Appelo.</p></div>
+<footer class="bbh-foot"><span>Delegate without disappearing</span><b>131</b></footer>
+</div></div>
+<figcaption>Delegate without micromanaging.</figcaption>
+</figure>
+<figure>
+<div class="bbh-page"><div class="bbh-in bbh-left">
+<div class="bbh-tab" aria-hidden="true">Grow as a Leader</div>
+<header><p class="bbh-eye">Chapter 28 · Performance</p><h2>Results vs. behavior</h2><div class="bbh-rule"></div><p class="bbh-lead">Your silence is permission, even with a star.</p></header>
+<svg viewBox="0 0 464 312" role="img" aria-label="Map of behavior against results: Coach, Promote, Part ways, Address now"><rect x="40" y="0" width="206" height="132" rx="14" fill="var(--g2)"/><g class="bbh-ico" transform="translate(58 13) scale(1.333)" style="color:var(--g7)"><path d="M12 21v-9M12 13c0-4.5-3-7-8-7 0 4.8 3 7 8 7ZM12 11c0-4 2.8-6.5 8-6.5 0 4.5-3 6.5-8 6.5Z"/></g><text x="58" y="75" font-size="23" class="h" fill="var(--ink)">Coach</text><text x="58" y="97" font-size="14.5" fill="var(--ink)">Right attitude.</text><text x="58" y="115" font-size="14.5" fill="var(--ink)">Build the skill.</text><rect x="254" y="0" width="206" height="132" rx="14" fill="var(--g6)"/><g class="bbh-ico" transform="translate(272 13) scale(1.333)" style="color:#fff"><path d="M4 20h4v-4h4v-4h4V8h4M14 4h6v0M20 4v4"/></g><text x="272" y="75" font-size="23" class="h" fill="#fff">Promote</text><text x="272" y="97" font-size="14.5" fill="#fff">Give them more</text><text x="272" y="115" font-size="14.5" fill="#fff">room to grow.</text><rect x="40" y="140" width="206" height="132" rx="14" fill="var(--clay1)"/><g class="bbh-ico" transform="translate(58 153) scale(1.333)" style="color:var(--clay2)"><path d="M14 3H5v18h9M10 12h11M17.5 8.5 21 12l-3.5 3.5"/></g><text x="58" y="215" font-size="23" class="h" fill="var(--clay2)">Part ways</text><text x="58" y="237" font-size="14.5" fill="var(--clay2)">Be clear and fair.</text><text x="58" y="255" font-size="14.5" fill="var(--clay2)">Then decide.</text><rect x="254" y="140" width="206" height="132" rx="14" fill="var(--g4)"/><g class="bbh-ico" transform="translate(272 153) scale(1.333)" style="color:var(--ink)"><path d="M12 3 22 20.5H2ZM12 10v4.5M12 17.5v.1"/></g><text x="272" y="215" font-size="23" class="h" fill="var(--ink)">Address now</text><text x="272" y="237" font-size="14.5" fill="var(--ink)">Great numbers</text><text x="272" y="255" font-size="14.5" fill="var(--ink)">don’t excuse it.</text><g fill="none" stroke="var(--g6)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M26 270V4m-6 7 6-7 6 7M42 286H458m-7-6 7 6-7 6"/></g><text x="0" y="0" font-size="13" font-weight="700" letter-spacing="1.5" fill="var(--body)" text-anchor="middle" transform="translate(12 136) rotate(-90)">BEHAVIOR</text><text x="250" y="308" font-size="13" font-weight="700" letter-spacing="1.5" fill="var(--body)" text-anchor="middle">RESULTS</text></svg>
+<div><p class="bbh-sub">Do this today</p><div class="bbh-three"><div><svg viewBox="0 0 24 24" class="bbh-ico" aria-hidden="true"><path d="M12 22s7.5-6.5 7.5-12.5a7.5 7.5 0 0 0-15 0C4.5 15.5 12 22 12 22Z"/><circle cx="12" cy="9.5" r="2.6"/></svg>Place each person on the map.</div><div><svg viewBox="0 0 24 24" class="bbh-ico" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.5 3.5-7 8-7s8 2.5 8 7"/></svg>Choose the one you’ve been avoiding.</div><div><svg viewBox="0 0 24 24" class="bbh-ico" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2.5"/><path d="M3 10h18M8 2.5v4M16 2.5v4M12 13.5v3l2 1"/></svg>Book the conversation this week.</div></div></div>
+<div><div class="bbh-rem"><b>REMEMBER</b>Consider both performance and how it is achieved.</div><p class="bbh-src">Adapted from Jack Welch’s four types of managers, GE annual report, 2000.</p></div>
+<footer class="bbh-foot"><b>140</b><span>THE BETTER BOSS HANDBOOK</span></footer>
+</div></div>
+<figcaption>Know when to take action.</figcaption>
+</figure>
+</div>
+  <p class="bbh-hint">Tap or click any page to enlarge it.</p>
   <p class="pages-more">60 pages of practical advice for the everyday challenges of being the boss.</p>
   <p class="sp-note">Illustrative sample pages for this concept.</p>
 </div></section>
@@ -867,6 +908,17 @@ function go(e){e.preventDefault();location.href='/funnel/thank-you/';return fals
 </script>
 <script>
 (function(){var t=document.getElementById('mq');document.querySelectorAll('.mq-btn').forEach(function(b){b.addEventListener('click',function(){var c=t.querySelector('.quote');var step=c.offsetWidth+16;var d=+b.dataset.d;var max=t.scrollWidth-t.clientWidth-2;if(d>0&&t.scrollLeft>=max){t.scrollTo({left:0,behavior:'smooth'});}else if(d<0&&t.scrollLeft<=2){t.scrollTo({left:t.scrollWidth,behavior:'smooth'});}else{t.scrollBy({left:d*step,behavior:'smooth'});}});});})();
+</script>
+
+<div class="bbh-lb" id="bbh-lb" hidden><button type="button" class="bbh-lb-x" aria-label="Close">&times;</button><div class="bbh-lb-box" id="bbh-lb-box"></div></div>
+<script>
+(function(){var lb=document.getElementById('bbh-lb'),box=document.getElementById('bbh-lb-box');
+function close(){lb.hidden=true;box.innerHTML='';document.body.style.overflow='';}
+document.querySelectorAll('.bbh-strip .bbh-page').forEach(function(p){p.setAttribute('tabindex','0');p.setAttribute('role','button');p.setAttribute('aria-label','Enlarge this page');
+function open(){var c=p.cloneNode(true);c.removeAttribute('tabindex');c.removeAttribute('role');c.removeAttribute('aria-label');box.innerHTML='';box.appendChild(c);lb.hidden=false;document.body.style.overflow='hidden';}
+p.addEventListener('click',open);p.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();open();}});});
+lb.addEventListener('click',function(e){if(e.target===lb||e.target.classList.contains('bbh-lb-x'))close();});
+document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!lb.hidden)close();});})();
 </script>
 
 </body></html>
