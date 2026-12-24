@@ -678,6 +678,9 @@ body { background: #0E1318; margin: 0; }
   .gp-fbox { width: 94vw; height: 88vh; height: 88dvh; border-radius: 14px; }
   .gp-fclose { top: 8px; right: 8px; width: 34px; height: 34px; font-size: 19px; }
 }
+
+/* paused mid-video: the overlay button resumes */
+.gp-video-frame.resume .gp-video-play span::after { content: 'Resume video'; }
 </style>
 </head>
 <body>
@@ -706,8 +709,21 @@ body { background: #0E1318; margin: 0; }
 (function(){
   var v=document.getElementById('gp-video'), b=document.getElementById('gp-video-play'), f=document.getElementById('video');
   if(!v||!b) return;
-  b.addEventListener('click',function(){ f.classList.add('playing'); v.controls=true; v.play(); });
-  v.addEventListener('play',function(){ f.classList.add('playing'); v.controls=true; });
+  // Always start playback from our own button (a direct tap), and bring that button back whenever
+  // the video is paused or leaves full screen, so there is always a reliable way to resume.
+  function start(){
+    f.classList.add('playing'); f.classList.remove('resume'); v.controls=true;
+    var p=v.play();
+    if(p&&p.catch) p.catch(function(){ var t=v.currentTime||0; v.load(); try{ v.currentTime=t; }catch(e){} var q=v.play(); if(q&&q.catch) q.catch(function(){ showButton(); }); });
+  }
+  function showButton(){ if(!v.paused) return; f.classList.remove('playing'); if(v.currentTime>0&&!v.ended) f.classList.add('resume'); else f.classList.remove('resume'); v.controls=false; }
+  b.addEventListener('click',start);
+  v.addEventListener('play',function(){ f.classList.add('playing'); f.classList.remove('resume'); v.controls=true; });
+  v.addEventListener('pause',function(){ setTimeout(function(){ if(v.paused&&!v.seeking) showButton(); },250); });
+  v.addEventListener('ended',showButton);
+  v.addEventListener('webkitendfullscreen',function(){ setTimeout(showButton,300); });
+  document.addEventListener('fullscreenchange',function(){ if(!document.fullscreenElement) setTimeout(showButton,300); });
+  document.addEventListener('webkitfullscreenchange',function(){ if(!document.webkitFullscreenElement) setTimeout(showButton,300); });
 })();
 (function(){
   document.querySelectorAll('.gp-person .ph img').forEach(function(img){
