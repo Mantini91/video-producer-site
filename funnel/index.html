@@ -759,6 +759,19 @@ br.hb { display: none; }
 .bbh-lb-box { width: min(92vw, calc((100vh - 92px) * 6 / 9)); width: min(92vw, calc((100dvh - 92px) * 6 / 9)); }
 .bbh-lb-x { position: static; width: auto; height: auto; border-radius: 100px; padding: 10px 30px; font: 700 15px/1 'Open Sans', sans-serif; letter-spacing: .02em; background: #fff; color: var(--forest); border: 0; box-shadow: 0 8px 24px rgba(0,0,0,.3); }
 .bbh-lb-x:hover { background: #EAF3ED; }
+/* lightbox v2: swipe between pages */
+.bbh-lb { padding: 14px 0 16px; gap: 10px; }
+.bbh-lb-track { width: 100%; flex: 1; min-height: 0; display: flex; overflow-x: auto; overflow-y: hidden; scroll-snap-type: x mandatory; scrollbar-width: none; overscroll-behavior-x: contain; -webkit-overflow-scrolling: touch; }
+.bbh-lb-track::-webkit-scrollbar { display: none; }
+.bbh-lb-slide { flex: 0 0 100%; scroll-snap-align: center; scroll-snap-stop: always; display: flex; align-items: center; justify-content: center; padding: 0 4vw; }
+.bbh-lb-slide .bbh-page { width: min(92vw, calc((100vh - 140px) * 6 / 9)); width: min(92vw, calc((100dvh - 140px) * 6 / 9)); flex: none; cursor: default; box-shadow: 0 30px 80px rgba(0,0,0,.45); }
+.bbh-lb-slide { --ink:#16281f;--body:#3a4a41;--mute:#7d8a82;--g1:#eaf3ed;--g2:#d9eadf;--g3:#bfdcc8;--g4:#9cc6a8;--g5:#6ba67c;--g6:#4d8b5f;--g7:#2f6b45;--paper:#fffefa;--clay1:#f3e2dc;--clay2:#7c3425; }
+.bbh-lb-bar { display: flex; align-items: center; gap: 14px; }
+.bbh-lb-nav { width: 38px; height: 38px; border-radius: 50%; border: 1px solid rgba(255,255,255,.35); background: rgba(14,23,18,.6); color: #fff; font-size: 17px; cursor: pointer; }
+.bbh-lb-nav:hover { background: rgba(14,23,18,.9); }
+.bbh-lb-dots { display: flex; gap: 8px; }
+.bbh-lb-dot { width: 8px; height: 8px; padding: 0; border-radius: 50%; border: 0; background: rgba(255,255,255,.4); cursor: pointer; }
+.bbh-lb-dot.on { background: #fff; width: 22px; border-radius: 99px; }
 </style></head><body>
 <div class="concept"><b>Concept funnel</b> by Sam Mantini<span class="c-long"> for George Stern Leadership. Not live, and the form doesn't collect emails</span><span class="c-short"> · not live</span>.<a class="c-btn" href="/funnel/thank-you/">Thank you page →</a></div>
 
@@ -915,15 +928,37 @@ function go(e){e.preventDefault();location.href='/funnel/thank-you/';return fals
 (function(){var t=document.getElementById('mq');document.querySelectorAll('.mq-btn').forEach(function(b){b.addEventListener('click',function(){var c=t.querySelector('.quote');var step=c.offsetWidth+16;var d=+b.dataset.d;var max=t.scrollWidth-t.clientWidth-2;if(d>0&&t.scrollLeft>=max){t.scrollTo({left:0,behavior:'smooth'});}else if(d<0&&t.scrollLeft<=2){t.scrollTo({left:t.scrollWidth,behavior:'smooth'});}else{t.scrollBy({left:d*step,behavior:'smooth'});}});});})();
 </script>
 
-<div class="bbh-lb" id="bbh-lb" hidden><div class="bbh-lb-box" id="bbh-lb-box"></div><button type="button" class="bbh-lb-x">Close</button></div>
+<div class="bbh-lb" id="bbh-lb" hidden>
+  <div class="bbh-lb-track" id="bbh-lb-track"></div>
+  <div class="bbh-lb-bar">
+    <button type="button" class="bbh-lb-nav" data-d="-1" aria-label="Previous page">&larr;</button>
+    <span class="bbh-lb-dots" id="bbh-lb-dots"></span>
+    <button type="button" class="bbh-lb-nav" data-d="1" aria-label="Next page">&rarr;</button>
+  </div>
+  <button type="button" class="bbh-lb-x">Close</button>
+</div>
 <script>
-(function(){var lb=document.getElementById('bbh-lb'),box=document.getElementById('bbh-lb-box');
-function close(){lb.hidden=true;box.innerHTML='';document.body.style.overflow='';}
-document.querySelectorAll('.bbh-strip .bbh-page').forEach(function(p){p.setAttribute('tabindex','0');p.setAttribute('role','button');p.setAttribute('aria-label','Enlarge this page');
-function open(){var c=p.cloneNode(true);c.removeAttribute('tabindex');c.removeAttribute('role');c.removeAttribute('aria-label');box.innerHTML='';box.appendChild(c);lb.hidden=false;document.body.style.overflow='hidden';}
-p.addEventListener('click',open);p.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();open();}});});
-lb.addEventListener('click',function(e){if(e.target===lb||e.target.classList.contains('bbh-lb-x'))close();});
-document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!lb.hidden)close();});})();
+(function(){
+  var lb=document.getElementById('bbh-lb'),tr=document.getElementById('bbh-lb-track'),dots=document.getElementById('bbh-lb-dots');
+  var pages=[].slice.call(document.querySelectorAll('.bbh-strip .bbh-page')),built=false,cur=0;
+  function build(){
+    pages.forEach(function(p,i){var s=document.createElement('div');s.className='bbh-lb-slide';var c=p.cloneNode(true);c.removeAttribute('tabindex');c.removeAttribute('role');c.removeAttribute('aria-label');s.appendChild(c);tr.appendChild(s);
+      var d=document.createElement('button');d.type='button';d.className='bbh-lb-dot';d.setAttribute('aria-label','Page '+(i+1));d.addEventListener('click',function(){go(i,true);});dots.appendChild(d);});
+    built=true;
+  }
+  function mark(i){cur=i;[].forEach.call(dots.children,function(d,j){d.classList.toggle('on',j===i);});}
+  function go(i,smooth){i=Math.max(0,Math.min(pages.length-1,i));tr.scrollTo({left:i*tr.clientWidth,behavior:smooth?'smooth':'auto'});mark(i);}
+  function open(i){if(!built)build();lb.hidden=false;document.body.style.overflow='hidden';requestAnimationFrame(function(){go(i,false);});}
+  function close(){lb.hidden=true;document.body.style.overflow='';}
+  tr.addEventListener('scroll',function(){var i=Math.round(tr.scrollLeft/Math.max(1,tr.clientWidth));if(i!==cur)mark(i);},{passive:true});
+  pages.forEach(function(p,i){p.setAttribute('tabindex','0');p.setAttribute('role','button');p.setAttribute('aria-label','Enlarge this page');
+    p.addEventListener('click',function(){open(i);});p.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();open(i);}});});
+  lb.querySelectorAll('.bbh-lb-nav').forEach(function(b){b.addEventListener('click',function(){go(cur+(+b.dataset.d),true);});});
+  lb.querySelector('.bbh-lb-x').addEventListener('click',close);
+  lb.addEventListener('click',function(e){if(e.target===lb||e.target.classList.contains('bbh-lb-slide'))close();});
+  window.addEventListener('resize',function(){if(!lb.hidden)go(cur,false);});
+  document.addEventListener('keydown',function(e){if(lb.hidden)return;if(e.key==='Escape')close();else if(e.key==='ArrowRight')go(cur+1,true);else if(e.key==='ArrowLeft')go(cur-1,true);});
+})();
 </script>
 
 </body></html>
