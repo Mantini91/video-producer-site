@@ -754,6 +754,11 @@ br.hb { display: none; }
 @media (min-width: 1200px) { .bbh-strip figure { container-type: inline-size; } .bbh-strip figcaption { font-size: min(21px, calc(100cqw / 17.2)); } }
 
 @media (min-width: 1001px) and (max-width: 1199px) { .bbh-strip figcaption { font-size: 16px; text-wrap: balance; } }
+/* lightbox: Close button centred under the page */
+.bbh-lb { flex-direction: column; gap: 14px; padding: 16px; }
+.bbh-lb-box { width: min(92vw, calc((100vh - 92px) * 6 / 9)); width: min(92vw, calc((100dvh - 92px) * 6 / 9)); }
+.bbh-lb-x { position: static; width: auto; height: auto; border-radius: 100px; padding: 10px 30px; font: 700 15px/1 'Open Sans', sans-serif; letter-spacing: .02em; background: #fff; color: var(--forest); border: 0; box-shadow: 0 8px 24px rgba(0,0,0,.3); }
+.bbh-lb-x:hover { background: #EAF3ED; }
 </style></head><body>
 <div class="concept"><b>Concept funnel</b> by Sam Mantini<span class="c-long"> for George Stern Leadership. Not live, and the form doesn't collect emails</span><span class="c-short"> · not live</span>.<a class="c-btn" href="/funnel/thank-you/">Thank you page →</a></div>
 
@@ -910,7 +915,7 @@ function go(e){e.preventDefault();location.href='/funnel/thank-you/';return fals
 (function(){var t=document.getElementById('mq');document.querySelectorAll('.mq-btn').forEach(function(b){b.addEventListener('click',function(){var c=t.querySelector('.quote');var step=c.offsetWidth+16;var d=+b.dataset.d;var max=t.scrollWidth-t.clientWidth-2;if(d>0&&t.scrollLeft>=max){t.scrollTo({left:0,behavior:'smooth'});}else if(d<0&&t.scrollLeft<=2){t.scrollTo({left:t.scrollWidth,behavior:'smooth'});}else{t.scrollBy({left:d*step,behavior:'smooth'});}});});})();
 </script>
 
-<div class="bbh-lb" id="bbh-lb" hidden><button type="button" class="bbh-lb-x" aria-label="Close">&times;</button><div class="bbh-lb-box" id="bbh-lb-box"></div></div>
+<div class="bbh-lb" id="bbh-lb" hidden><div class="bbh-lb-box" id="bbh-lb-box"></div><button type="button" class="bbh-lb-x">Close</button></div>
 <script>
 (function(){var lb=document.getElementById('bbh-lb'),box=document.getElementById('bbh-lb-box');
 function close(){lb.hidden=true;box.innerHTML='';document.body.style.overflow='';}
